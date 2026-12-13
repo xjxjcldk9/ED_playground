@@ -1,0 +1,100 @@
+{
+    // ---- LaTeX Workshop: build ----
+    // Defined here because the user-level settings replace the built-in recipe list
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            // Absolute path + PATH so the build works even when VS Code didn't inherit the shell PATH
+            "command": "/Library/TeX/texbin/latexmk",
+            "env": {
+                "PATH": "/Library/TeX/texbin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+            },
+            "args": [
+                "-lualatex",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        { "name": "latexmk", "tools": ["latexmk"] }
+    ],
+    "latex-workshop.latex.recipe.default": "latexmk",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.latex.rootFile.useSubFile": false,
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.autoClean.run": "never",
+    "latex-workshop.view.pdf.viewer": "tab",
+
+    // ---- SyncTeX: jump between source and PDF ----
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+    "latex-workshop.synctex.afterBuild.enabled": true,
+
+    // ---- LaTeX Workshop: linting (ChkTeX; .chktexrc next to main.tex is picked up automatically) ----
+    "latex-workshop.linting.chktex.enabled": true,
+    "latex-workshop.linting.chktex.exec.path": "/Library/TeX/texbin/chktex",
+    "latex-workshop.linting.chktex.exec.args": ["-q"],
+    "latex-workshop.linting.run": "onType",
+
+    // ---- Live math preview (hover + side panel) ----
+    "latex-workshop.hover.preview.enabled": true,
+    "latex-workshop.hover.preview.mathjax.extensions": ["mathtools", "mhchem", "boldsymbol"],
+    "latex-workshop.mathpreviewpanel.cursor.enabled": true,
+
+    // ---- Auto-fix on save (latexindent) ----
+    "latex-workshop.formatting.latex": "latexindent",
+    "latex-workshop.formatting.latexindent.path": "/opt/homebrew/bin/latexindent",
+    // -r = apply the regex fixes in latex/.latexindent.yaml, then re-indent and align &
+    "latex-workshop.formatting.latexindent.args": ["-c", "%DIR%/", "%TMPFILE%", "-r", "-l=%DIR%/.latexindent.yaml"],
+    "[latex]": {
+        "editor.formatOnSave": true,
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    },
+    // Hide competing suggestions so \sqrt is first for \sq and \delta for \del (they can still be typed manually)
+    "latex-workshop.intellisense.command.user": {
+        "sqcap": "",
+        "sqcup": "",
+        "sqsubseteq": "",
+        "sqsupseteq": "",
+        "delcode": "",
+        "delimiter": "",
+        "delimiterfactor": "",
+        "delimitershortfall": ""
+    },
+    // Plain Enter: don't auto-insert / auto-delete \item in lists
+    "latex-workshop.bind.enter.key": false,
+
+    // ---- Grammar / spelling (LTeX+) ----
+    "ltex.language": "en-US",
+    "ltex.enabled": ["latex", "markdown"],
+    "ltex.checkFrequency": "save",
+    "ltex.additionalRules.enablePickyRules": true,
+    "ltex.latex.commands": {
+        "\\underlineAns{}": "dummy",
+        "\\ce{}": "dummy",
+        "\\griffr": "r",
+        "\\bgriffr": "r",
+        "\\hgriffr": "r"
+    },
+    "ltex.latex.environments": {
+        "amatrix": "ignore"
+    },
+    "ltex.dictionary": {
+        "en-US": [
+            "Griffiths", "Coulomb", "Gauss", "Ampère", "Faraday", "Maxwell", "Lorentz",
+            "Biot", "Savart", "Laplace", "Laplacian", "Poisson", "Poynting", "Larmor", "Liénard", "Wiechert",
+            "Legendre", "Bessel", "Helmholtz", "Fresnel", "Brewster", "Minkowski",
+            "electrostatics", "magnetostatics", "electrodynamics", "dielectric", "dielectrics",
+            "Liao", "Shen-Hsun"
+        ]
+    },
+
+    "files.exclude": {
+        "**/__pycache__": true,
+        "latex/build": true
+    }
+}

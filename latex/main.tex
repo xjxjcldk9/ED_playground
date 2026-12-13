@@ -1,0 +1,111 @@
+% Compile with LuaLaTeX (latexmk picks it up from .latexmkrc)
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath, mathtools}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{mathabx}
+\usepackage{bm}
+\usepackage[export]{adjustbox}
+\usepackage{siunitx}
+\usepackage{fontspec}
+
+\usepackage[left=2.5cm, right=2.5cm, top=3cm, bottom=3cm]{geometry}
+
+\newenvironment{amatrix}[1]{%
+  \left(\begin{array}{@{}*{#1}{c}|c@{}}
+}{%
+  \end{array}\right)
+}
+
+
+\parindent 0in
+\parskip 1em
+
+
+\graphicspath{{fig/}}
+% Solution figure, top-aligned; optional arg = fraction of \textwidth (default 0.8)
+\newcommand{\solfig}[2][0.8]{\includegraphics[width=#1\textwidth,valign=t]{#2}}
+
+\newcommand{\underlineAns}{\rule{2em}{0.15mm} }
+
+% ---------------------------------------------------------------------------
+% Griffiths notation
+% ---------------------------------------------------------------------------
+% Script r = separation vector from source point r' to field point r:
+%   \bgriffr = r - r'   (bold script r)
+%   \griffr  = |r - r'| (script r)
+%   \hgriffr = \bgriffr / \griffr (unit vector)
+% Uses the Kaufmann font (the face Griffiths uses) when installed, following
+% https://tensortime.sticksandshadows.net/archives/6476 ; install
+% "Kaufmann Regular" and "Kaufmann Bold" into ~/Library/Fonts to get it.
+% Otherwise falls back to the roundhand script r of STIX Two Math (stylistic
+% set 1; ships with TeX Live), which has the same curly lead-in stroke.
+\IfFontExistsTF{Kaufmann Regular}{%
+  \newfontfamily{\griffiths}{Kaufmann Regular}[
+    Scale = MatchLowercase,
+    BoldFont = Kaufmann Bold]
+  \DeclareRobustCommand{\griffr}{\mathord{\text{\normalfont\griffiths r}}}
+  \DeclareRobustCommand{\bgriffr}{\mathord{\text{\normalfont\griffiths\bfseries r}}}
+}{%
+  \newfontface{\griffiths}{STIX Two Math}[Scale = MatchLowercase, StylisticSet = 1]
+  \DeclareRobustCommand{\griffr}{\mathord{\text{\normalfont\griffiths\symbol{"1D4C7}}}}
+  \DeclareRobustCommand{\bgriffr}{\mathord{\text{\normalfont\griffiths\symbol{"1D4FB}}}}
+}
+\DeclareRobustCommand{\hgriffr}{\hat{\bgriffr}}
+
+% Vectors are bold upright (E, B, r); unit vectors are hatted bold (x-hat, r-hat)
+\newcommand{\vb}[1]{\mathbf{#1}}         % vector: \vb{E}
+\newcommand{\vbg}[1]{\bm{#1}}            % bold Greek vector: \vbg{\omega}
+\newcommand{\uv}[1]{\hat{\mathbf{#1}}}   % unit vector: \uv{x}, \uv{r}, \uv{n}
+\newcommand{\uvg}[1]{\hat{\bm{#1}}}      % Greek unit vector: \uvg{\theta}, \uvg{\phi}
+
+% Vector derivatives
+\newcommand{\grad}{\nabla}
+\renewcommand{\div}{\nabla\cdot}         % note: replaces the division sign
+\newcommand{\curl}{\nabla\times}
+\newcommand{\lapl}{\nabla^2}
+
+% Constants
+\newcommand{\eps}{\epsilon_0}
+\newcommand{\kcoul}{\frac{1}{4\pi\epsilon_0}}
+
+% Fast builds: uncomment and list only the chapters you are working on.
+% Refs and page numbers for the other chapters come from their saved .aux files in build/.
+% \includeonly{chapters/ch01_vector_analysis}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Introduction to Electrodynamics}}
+\end{center}
+
+\begin{flushright}
+    Shen-Hsun Liao
+\end{flushright}
+
+\include{chapters/ch01_vector_analysis}
+
+\include{chapters/ch02_electrostatics}
+
+\include{chapters/ch03_potentials}
+
+\include{chapters/ch04_electric_fields_in_matter}
+
+\include{chapters/ch05_magnetostatics}
+
+\include{chapters/ch06_magnetic_fields_in_matter}
+
+\include{chapters/ch07_electrodynamics}
+
+\include{chapters/ch08_conservation_laws}
+
+\include{chapters/ch09_electromagnetic_waves}
+
+\include{chapters/ch10_potentials_and_fields}
+
+\include{chapters/ch11_radiation}
+
+\include{chapters/ch12_electrodynamics_and_relativity}
+\end{document}
