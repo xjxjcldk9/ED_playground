@@ -30,7 +30,10 @@ copy the ones you want in the write-up into `latex/fig/`.
 
 ## LaTeX
 
-Requires a TeX distribution (MacTeX) providing `lualatex`, `latexmk`, `chktex` and `latexindent`.
+Requires a TeX distribution (MacTeX on macOS, TeX Live on Windows) providing `lualatex`, `latexmk`, `chktex` and `latexindent`.
+They must be on `PATH`: `.vscode/settings.json` calls them by bare name so the same settings work on both OSes.
+On Windows, prefer TeX Live over MiKTeX (TeX Live bundles the Perl that `latexmk` needs), and install the Kaufmann fonts
+"for all users" so they land in `C:\Windows\Fonts`.
 The engine is **LuaLaTeX** (not pdfLaTeX): the script r needs `fontspec`.
 
 ```bash

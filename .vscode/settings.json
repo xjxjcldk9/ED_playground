@@ -4,11 +4,8 @@
     "latex-workshop.latex.tools": [
         {
             "name": "latexmk",
-            // Absolute path + PATH so the build works even when VS Code didn't inherit the shell PATH
-            "command": "/Library/TeX/texbin/latexmk",
-            "env": {
-                "PATH": "/Library/TeX/texbin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-            },
+            // Bare command names (resolved via PATH) so the same settings work on macOS and Windows
+            "command": "latexmk",
             "args": [
                 "-lualatex",
                 "-synctex=1",
@@ -35,7 +32,7 @@
 
     // ---- LaTeX Workshop: linting (ChkTeX; .chktexrc next to main.tex is picked up automatically) ----
     "latex-workshop.linting.chktex.enabled": true,
-    "latex-workshop.linting.chktex.exec.path": "/Library/TeX/texbin/chktex",
+    "latex-workshop.linting.chktex.exec.path": "chktex",
     "latex-workshop.linting.chktex.exec.args": ["-q"],
     "latex-workshop.linting.run": "onType",
 
@@ -46,7 +43,7 @@
 
     // ---- Auto-fix on save (latexindent) ----
     "latex-workshop.formatting.latex": "latexindent",
-    "latex-workshop.formatting.latexindent.path": "/opt/homebrew/bin/latexindent",
+    "latex-workshop.formatting.latexindent.path": "latexindent",
     // -r = apply the regex fixes in latex/.latexindent.yaml, then re-indent and align &
     "latex-workshop.formatting.latexindent.args": ["-c", "%DIR%/", "%TMPFILE%", "-r", "-l=%DIR%/.latexindent.yaml"],
     "[latex]": {
