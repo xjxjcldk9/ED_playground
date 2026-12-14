@@ -1,1 +1,113 @@
 \section{Vector Analysis}
+\subsection*{Sol 1.}
+\begin{enumerate}
+    \item
+          If $\vb A$, $\vb B$, and $\vb C$ are coplanar, measure all angles
+          counterclockwise from $\vb A$ in their common plane:
+          $\theta_1$ to $\vb B$, $\theta_2$ to $\vb C$, and $\phi$ from
+          $\vb B$ to $\vb B+\vb C$, so $\vb B+\vb C$ sits at angle
+          $\theta_1+\phi$ and $\uv n$ is the fixed normal to the plane.
+          \begin{center}
+              \begin{tikzpicture}[scale=1.3, >=stealth, thick]
+                  \coordinate (O) at (0,0);
+                  \coordinate (A) at (3.2,0);
+                  \coordinate (B) at (25:2.5);
+                  \coordinate (C) at (75:2);
+                  \coordinate (BC) at ($(B)+(C)$);
+                  % vectors from the origin
+                  \draw[->] (O) -- (A) node[below right] {$\vb A$};
+                  \draw[->] (O) -- (B) node[below right] {$\vb B$};
+                  \draw[->] (O) -- (C) node[above left] {$\vb C$};
+                  \draw[->, blue] (O) -- (BC) node[above right] {$\vb B+\vb C$};
+                  % C moved to the tip of B (triangle used for the law of cosines)
+                  \draw[->, dashed] (B) -- (BC)
+                  node[midway, right] {$\vb C$};
+                  % angles
+                  \draw[thin] (0.8,0) arc[start angle=0, end angle=25, radius=0.8]
+                      node[midway, right] {$\theta_1$};
+                  \draw[thin] (0.45,0) arc[start angle=0, end angle=75, radius=0.45];
+                  \node at (62:1.0) {$\theta_2$};
+                  \draw[thin, blue] (25:1.5) arc[start angle=25, end angle=47, radius=1.5]
+                      node[midway, right] {$\phi$};
+                  % dashed angle at the tip of B between B extended and C
+                  \draw[thin, dotted] (B) -- ($(B)!-0.5!(O)$);
+                  \draw[thin] ($(B)+(25:0.5)$) arc[start angle=25, end angle=75, radius=0.5]
+                      node[midway, above right] {\footnotesize$\theta_2-\theta_1$};
+              \end{tikzpicture}
+          \end{center}
+          From the triangle with sides $B$, $C$, $\lvert\vb B+\vb C\rvert$
+          (the exterior angle at the tip of $\vb B$ is $\theta_2-\theta_1$),
+          \begin{align*}
+              \vb A\cdot (\vb B + \vb C) =
+              A\sqrt{B^2+C^2+2BC\cos(\theta_2-\theta_1)}
+              \cos(\theta_1+\phi)
+          \end{align*}
+          \begin{align*}
+              \cos\phi & = \frac{B^2+(B^2+C^2+2BC\cos(\theta_2-\theta_1))-C^2}
+                           {2B\sqrt{(B^2+C^2+2BC\cos(\theta_2-\theta_1))}} \\
+                       & =
+              \frac{B+C\cos(\theta_2-\theta_1)}
+              {\sqrt{(B^2+C^2+2BC\cos(\theta_2-\theta_1))}} \\
+              \sin\phi & = \frac{C\sin(\theta_2-\theta_1)}
+                           {\sqrt{(B^2+C^2+2BC\cos(\theta_2-\theta_1))}}
+          \end{align*}
+          (the last by the law of sines, with the sign fixed by orientation).
+          \begin{align*}
+              \vb A\cdot (\vb B + \vb C) & =
+              A\sqrt{B^2+C^2+2BC\cos(\theta_2-\theta_1)}
+              (\cos\theta_1\cos\phi - \sin\theta_1\sin\phi) \\
+                                         & =
+              A(\cos\theta_1(B+C\cos(\theta_2-\theta_1))-
+              \sin\theta_1 C\sin(\theta_2-\theta_1)) \\
+                                         & =
+              AB\cos\theta_1+AC\cos\theta_2
+              =\vb A\cdot\vb B+\vb A\cdot\vb C.
+          \end{align*}
+          \begin{align*}
+              \vb A\times (\vb B+\vb C) & =
+              A\sqrt{B^2+C^2+2BC\cos(\theta_2-\theta_1)}
+              \sin(\theta_1+\phi)\uv n \\
+                                        & =
+              A(\sin\theta_1(B+C\cos(\theta_2-\theta_1)) + \cos\theta_1C\sin(\theta_2-\theta_1))\uv n \\
+                                        & =AB\sin\theta_1 \uv n
+              +AC\sin\theta_2 \uv n
+              =\vb A\times\vb B+\vb A\times\vb C.
+          \end{align*}
+    \item Consider the plane perpendicular to $\bm A$. Project $\bm B$ and $\bm C$ onto it.
+          Then
+          \begin{align*}
+              \vb A \cdot(\vb B+\vb C) =
+              \vb A\cdot((\vb B+\vb C)^\perp + (\vb B+\vb C)^\parallel)
+               & =
+              \vb A\cdot(\vb B+\vb C)^\parallel,
+          \end{align*}
+          since the three vectors now in the same plane, and $A$ is perpendicular to $(\vb B+\vb C)^\perp$.
+          Put $\vb B$ and $\vb C$ head to tail and project the three endpoints onto the line along $\vb A$, then
+          $(\vb B+\vb C)^\parallel = \vb B^\parallel+\vb C^\parallel$.
+          \begin{align*}
+              \vb A\cdot (\vb B^\parallel+\vb C^\parallel)
+               & = \vb A\cdot(\vb B^\parallel+\vb C^\parallel)
+              \\
+               & =
+              \vb A\cdot\vb B^\parallel+\vb A\cdot \vb C^\parallel
+              \\
+               & =
+              \vb A\cdot(\vb B^\perp + \vb B^\parallel)+\vb A\cdot (\vb C^\perp + \vb C^\parallel)
+              \\
+               & = \vb A \cdot \vb B+ \vb A \cdot \vb C
+          \end{align*}
+          \begin{align*}
+              \vb A \times(\vb B+\vb C) =
+              \vb A \times((\vb B+\vb C)^\perp + (\vb B+\vb C)^\parallel)
+               & =
+              \vb A\times(\vb B+\vb C)^\perp \\
+               & =
+              \vb A\times(\vb B^\perp+\vb C^\perp) \\
+               & =
+              \vb A\times\vb B^\perp+\vb A\cdot \vb C^\perp \\
+               & =
+              \vb A\times(\vb B^\perp + \vb B^\parallel)+\vb A\times (\vb C^\perp + \vb C^\parallel) \\
+               & = \vb A \times \vb B+ \vb A \cdot \vb C
+          \end{align*}
+
+\end{enumerate}
