@@ -99,6 +99,16 @@
     (A_xB_x + A_yB_y + A_zB_z)C_y\uv y +
     (A_xB_x + A_yB_y + A_zB_z)C_z\uv z
 \end{align*}
+Compare the $\uv x$ components. The $\uv x$ component of $\vb B(\vb A\cdot \vb C) - \vb C(\vb A\cdot \vb B)$ is
+\begin{align*}
+    (A_xC_x + A_yC_y + A_zC_z)B_x - (A_xB_x + A_yB_y + A_zB_z)C_x
+     & = A_yB_xC_y + A_zB_xC_z - A_yB_yC_x - A_zB_zC_x                   \\
+     & = A_y(B_xC_y-B_yC_x) - A_z(B_zC_x - B_xC_z),
+\end{align*}
+where the $A_xB_xC_x$ terms cancel. This is exactly the $\uv x$ component of $\vb A\times(\vb B\times \vb C)$. The $\uv y$ and $\uv z$ components follow in the same way by cyclically permuting $x\to y\to z\to x$. Therefore
+\begin{align*}
+    \vb A\times(\vb B\times \vb C) = \vb B(\vb A\cdot \vb C) - \vb C(\vb A\cdot \vb B).
+\end{align*}
 
 \subsection*{Sol. 6}
 \begin{align*}
@@ -110,7 +120,7 @@
 \begin{align*}
     \vb C\times (\vb A\times \vb B) = \vb A(\vb C\cdot \vb B) - \vb B(\vb C\cdot \vb A)
 \end{align*}
-By this identity, only when $\vb B\times(\vb C\times \vb A)=\bm 0$ will $\vb A\times(\vb B\times \vb C) =(\vb A\times\vb B)\times \vb C=-\vb C\times (\vb A\times\vb B)$. In that case, $\vb C(\vb B\cdot \vb A) = \vb A(\vb B\cdot \vb C)$, either $\vb C$ is parallel to $\vb A$ or $\vb B$ is perpendicular to $\vb A$ to $\vb C$.
+By this identity, only when $\vb B\times(\vb C\times \vb A)=\bm 0$ will $\vb A\times(\vb B\times \vb C) =(\vb A\times\vb B)\times \vb C=-\vb C\times (\vb A\times\vb B)$. In that case, $\vb C(\vb B\cdot \vb A) = \vb A(\vb B\cdot \vb C)$, either $\vb C$ is parallel to $\vb A$ or $\vb B$ is perpendicular to $\vb A$ and $\vb C$.
 
 
 \subsection*{Sol. 7}
