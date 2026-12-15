@@ -1,5 +1,5 @@
 \section{Vector Analysis}
-\subsection*{Sol 1.}
+\subsection*{Sol. 1}
 \begin{enumerate}
     \item
           As the figure shows, the projection onto $\vb A$ gives $\vb A\cdot (\vb B + \vb C)= \vb A \cdot \vb B + \vb A \cdot \vb C$, and the projection onto the line perpendicular to $\vb A$ gives $\vb A\times (\vb B + \vb C)= \vb A \times \vb B + \vb A \times \vb C$.
@@ -49,7 +49,73 @@
           \[
               \vb A\times (\vb B + \vb C) = \vb A \times \vb B + \vb A \times \vb C.
           \]
-
-
-
 \end{enumerate}
+\subsection*{Sol. 2}
+\begin{align*}
+    (\uv x\times \uv y)\times \uv y = \uv z \times \uv y = -\uv x
+\end{align*}
+\begin{align*}
+    \uv x\times (\uv y\times \uv y) = \uv x \times \uv 0 = \uv 0
+\end{align*}
+
+
+\subsection*{Sol. 3}
+\begin{align*}
+    \vb A = (1,1,1), \; \vb B = (-1,1,1) \Rightarrow \vb A \cdot \vb B = \sqrt{3}\sqrt{3}\cos\theta = 1\Rightarrow
+    \theta = \arccos\frac{1}{3}
+\end{align*}
+
+
+\subsection*{Sol. 4}
+\begin{align*}
+    \vb{12} = (-1,1,0), \;
+    \vb{13} = (-1,0,1),\;
+    \vb{12}\times\vb{13}
+    =(1, 1, 1)\Rightarrow
+    \uv n = \frac{1}{\sqrt{3}}
+    (1,1,1)
+\end{align*}
+
+\subsection*{Sol. 5}
+\begin{align*}
+    \vb A\times(\vb B\times \vb C) & =
+    \vb A \times
+          [(B_yC_z-B_zC_y)\uv x +
+              (B_zC_x - B_xC_z)\uv y +
+              (B_xC_y-B_yC_x)\uv z] \\
+                                   & =
+    [A_y(B_xC_y-B_yC_x) - A_z(B_zC_x - B_xC_z)]\uv x \\& +
+                                                         [A_z(B_yC_z-B_zC_y)-A_z(B_xC_y-B_yC_x)] \uv y \\& + [A_x(B_zC_x - B_xC_z)-A_y(B_yC_z-B_zC_y)]\uv z
+\end{align*}
+\begin{align*}
+    \vb B(\vb A\cdot \vb C) =
+    (A_xC_x + A_yC_y + A_zC_z)B_x\uv x +
+    (A_xC_x + A_yC_y + A_zC_z)B_y\uv y +
+    (A_xC_x + A_yC_y + A_zC_z)B_z\uv z
+\end{align*}
+\begin{align*}
+    \vb C(\vb A\cdot \vb B) =
+    (A_xB_x + A_yB_y + A_zB_z)C_x\uv x +
+    (A_xB_x + A_yB_y + A_zB_z)C_y\uv y +
+    (A_xB_x + A_yB_y + A_zB_z)C_z\uv z
+\end{align*}
+
+\subsection*{Sol. 6}
+\begin{align*}
+    \vb A\times (\vb B\times \vb C) = \vb B(\vb A\cdot \vb C) - \vb C(\vb A\cdot \vb B)
+\end{align*}
+\begin{align*}
+    \vb B\times (\vb C\times \vb A) = \vb C(\vb B\cdot \vb A) - \vb A(\vb B\cdot \vb C)
+\end{align*}
+\begin{align*}
+    \vb C\times (\vb A\times \vb B) = \vb A(\vb C\cdot \vb B) - \vb B(\vb C\cdot \vb A)
+\end{align*}
+By this identity, only when $\vb B\times(\vb C\times \vb A)=\bm 0$ will $\vb A\times(\vb B\times \vb C) =(\vb A\times\vb B)\times \vb C=-\vb C\times (\vb A\times\vb B)$. In that case, $\vb C(\vb B\cdot \vb A) = \vb A(\vb B\cdot \vb C)$, $\vb C$ is parallel to $\vb A$.
+
+
+\subsection*{Sol. 7}
+\begin{align*}
+    \bgriffr = (2,-2,1),\;
+    \griffr = 3, \;
+    \uv\griffr = (\frac{2}{3}, -\frac{2}{3}, \frac{1}{3})
+\end{align*}
