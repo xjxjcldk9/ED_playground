@@ -102,7 +102,7 @@
 Compare the $\uv x$ components. The $\uv x$ component of $\vb B(\vb A\cdot \vb C) - \vb C(\vb A\cdot \vb B)$ is
 \begin{align*}
     (A_xC_x + A_yC_y + A_zC_z)B_x - (A_xB_x + A_yB_y + A_zB_z)C_x
-     & = A_yB_xC_y + A_zB_xC_z - A_yB_yC_x - A_zB_zC_x                   \\
+     & = A_yB_xC_y + A_zB_xC_z - A_yB_yC_x - A_zB_zC_x \\
      & = A_y(B_xC_y-B_yC_x) - A_z(B_zC_x - B_xC_z),
 \end{align*}
 where the $A_xB_xC_x$ terms cancel. This is exactly the $\uv x$ component of $\vb A\times(\vb B\times \vb C)$. The $\uv y$ and $\uv z$ components follow in the same way by cyclically permuting $x\to y\to z\to x$. Therefore
@@ -128,4 +128,38 @@ By this identity, only when $\vb B\times(\vb C\times \vb A)=\bm 0$ will $\vb A\t
     \bgriffr = (2,-2,1),\;
     \griffr = 3, \;
     \uv\griffr = (\frac{2}{3}, -\frac{2}{3}, \frac{1}{3})
+\end{align*}
+
+\subsection*{Sol. 8}
+\begin{enumerate}
+    \item
+          \begin{align*}
+               & \bar A_y \bar B_y + \bar A_z \bar B_z \\
+               & = (\cos\phi A_y + \sin\phi A_z)(\cos\phi B_y + \sin\phi B_z) +
+              (-\sin\phi A_y + \cos\phi A_z)
+              (-\sin\phi B_y + \cos\phi B_z) \\
+               & = (\cos\phi\cos\phi +\sin\phi\sin\phi)A_y B_y
+              +(\sin\phi\sin\phi+\cos\phi\cos\phi )A_z B_z \\
+               & = A_yB_y + A_zB_z
+          \end{align*}
+    \item
+          \begin{align*}
+              \sum_{i=1}^3(\bar A_i)^2
+              =\sum_{i=1}^3\sum_{j=1}^3
+              \sum_{k=1}^3R_{ij}A_jR_{ik}A_k
+          \end{align*}
+          To preserve the length,
+          \begin{align*}
+              \sum_{i=1}^3 R_{ij}R_{ik} = \delta_{jk}.
+          \end{align*}
+
+\end{enumerate}
+
+\subsection*{Sol. 9}
+\begin{align*}
+    R = \begin{pmatrix}
+            0 & 1 & 0 \\
+            0 & 0 & 1 \\
+            1 & 0 & 0
+        \end{pmatrix}
 \end{align*}
