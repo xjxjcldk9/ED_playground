@@ -202,3 +202,35 @@ By this identity, only when $\vb B\times(\vb C\times \vb A)=\bm 0$ will $\vb A\t
           \end{align*}
     \item \[\grad(\griffr^n) = n\griffr^{n-1}\uv\bgriffr\]
 \end{enumerate}
+
+\subsection*{Sol. 14}
+\begin{align*}
+    \bar y = y\cos \phi + z\sin \phi, \; \bar z = -y\sin\phi + z\cos\phi
+\end{align*}
+\begin{align*}
+    y = \bar y\cos \phi - \bar z\sin \phi, \;  z = \bar y\sin\phi + z\cos\phi
+\end{align*}
+\begin{align*}
+    \begin{pmatrix}
+        \frac{\partial f}{\partial \bar y} \\
+        \frac{\partial f}{\partial \bar z}
+    \end{pmatrix}
+     & =\begin{pmatrix}
+            \frac{\partial y}{\partial \bar y} & \frac{\partial z}{\partial \bar y} \\
+            \frac{\partial y}{\partial \bar z} & \frac{\partial z}{\partial \bar z} \\
+        \end{pmatrix}
+    \begin{pmatrix}
+        \frac{\partial f}{\partial  y} \\
+        \frac{\partial f}{\partial  z}
+    \end{pmatrix} \\
+     & =
+    \begin{pmatrix}
+        \cos\phi  & \sin\phi \\
+        -\sin\phi & \cos\phi \\
+    \end{pmatrix}
+    \begin{pmatrix}
+        \frac{\partial f}{\partial  y} \\
+        \frac{\partial f}{\partial  z}
+    \end{pmatrix}
+\end{align*}
+The transformation rule of a gradient is the same as a vector under a rotational transformation.
