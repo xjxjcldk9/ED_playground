@@ -346,3 +346,102 @@ The field points radially outward everywhere, and its magnitude falls off as $1/
 \end{center}
 
 The $x$ component increases as moving up the $y$-axis, and the y component decreases as moving along the $x$-axis. Thus, $\frac{\partial v_x}{\partial y}>0$ and $\frac{\partial v_y}{\partial x}<0$. According to eq~1.41, the curl of $\vb v$ points downward along the $\uv z$ axis.
+
+
+\subsection*{Sol. 20}
+\[\vb v = yz\uv x + xz\uv y + yx\uv z\]
+\[
+    \div \vb v = 0
+\]
+\[
+    \curl \vb v = (x-x)\uv x + (y-y)\uv y + (z-z)\uv z = \vb 0
+\]
+
+\subsection*{Sol. 21}
+\begin{align*}
+    \grad (fg) & =
+    \frac{\partial }{\partial x}fg\uv x+\frac{\partial }{\partial y}fg\uv y+\frac{\partial }{\partial z}fg\uv z \\
+               & =
+    f\frac{\partial }{\partial x}g\uv x+g\frac{\partial }{\partial x}f\uv x+
+    f\frac{\partial }{\partial y}g\uv y+
+    g\frac{\partial }{\partial y}f\uv y+
+    f\frac{\partial }{\partial z}g\uv z+g\frac{\partial }{\partial z}f\uv z \\
+               & = f \grad g + g\grad f
+\end{align*}
+\begin{align*}
+    \div(\vb A\times \vb B) & =
+    \div((A_yB_z - A_zB_y)\uv x
+    + (A_zB_x-A_xB_z)\uv y +
+    (A_xB_y - A_yB_x)\uv z) \\
+                            & =
+    \frac{\partial A_y}{\partial x}B_z +
+    \frac{\partial B_z}{\partial x}A_y
+    -
+    \frac{\partial A_z}{\partial x}B_y -
+    \frac{\partial B_y}{\partial x}A_z
+    \\& +\frac{\partial A_z}{\partial y}B_x +
+    \frac{\partial B_x}{\partial y}A_z
+    -
+    \frac{\partial A_x}{\partial y}B_z -
+    \frac{\partial B_z}{\partial y}A_x \\& +\frac{\partial A_x}{\partial z}B_y +
+    \frac{\partial B_y}{\partial z}A_x
+    -
+    \frac{\partial A_y}{\partial z}B_x -
+    \frac{\partial B_x}{\partial z}A_y \\& =B_x(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}) + B_y(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x})+B_z
+    (\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}) \\&-
+    A_x(\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z}) - A_y(\frac{\partial B_x}{\partial z}-\frac{\partial B_z}{\partial x})-A_z
+    (\frac{\partial B_y}{\partial x}-\frac{\partial B_x}{\partial y}) \\& = \vb B\cdot (\curl A) - \vb A \cdot (\curl B)
+\end{align*}
+\begin{align*}
+    \curl(f\vb A) & =
+    (\frac{\partial (fA_z)}{\partial y}-\frac{\partial (fA_y)}{\partial z})\uv x +
+    (\frac{\partial (fA_x)}{\partial z}-\frac{\partial (fA_z)}{\partial x})\uv y +
+    (\frac{\partial (fA_y)}{\partial x}-\frac{\partial (fA_x)}{\partial y})\uv z \\
+                  & =
+    (\frac{f\partial A_z}{\partial y}+\frac{A_z\partial f}{\partial y}-\frac{f\partial A_y}{\partial z}
+    -\frac{A_y\partial f}{\partial z})\uv x \\& +
+    (\frac{f\partial A_x}{\partial z}+\frac{A_x\partial f}{\partial z}-\frac{f\partial A_z}{\partial x}
+    -\frac{A_z\partial f}{\partial x})\uv y \\& +
+    (\frac{f\partial A_y}{\partial x}+\frac{A_y\partial f}{\partial x}-\frac{f\partial A_x}{\partial y}
+    -\frac{A_x\partial f}{\partial y})\uv z \\& =
+    f(\curl \vb A) - \vb A \times (\grad f)
+\end{align*}
+
+\subsection*{Sol. 22}
+\begin{enumerate}
+    \item
+          \begin{align*}
+               & (A_x\frac{\partial }{\partial x} + A_y\frac{\partial }{\partial y} + A_z\frac{\partial }{\partial z})
+              (B_x\uv x + B_y\uv y + B_z\uv z) \\
+               & =
+              (A_x\frac{\partial B_x}{\partial x} + A_y\frac{\partial B_x}{\partial y} + A_z\frac{\partial B_x}{\partial z})\uv x
+              +
+              (A_x\frac{\partial B_y}{\partial x} + A_y\frac{\partial B_y}{\partial y} + A_z\frac{\partial B_y}{\partial z})\uv y
+              \\ & +
+              (A_x\frac{\partial B_z}{\partial x} + A_y\frac{\partial B_z}{\partial y} + A_z\frac{\partial B_z}{\partial z})\uv z
+          \end{align*}
+    \item
+          \begin{align*}
+              (\uv r\cdot \grad )
+              \uv  r & =
+              \bigg[\frac{x}{r}\frac{r-x^2/r}{r^2}+\frac{y}{r}
+                  \frac{-xy/r}{r^2}+\frac{z}{r}\frac{-xz/r}{r^2}
+                  \bigg]\uv x \\
+                     & + \bigg[\frac{x}{r}\frac{-xy/r}{r^2}+\frac{y}{r}
+                             \frac{r-y^2/r}{r^2}+\frac{z}{r}\frac{-yz/r}{r^2}
+                             \bigg]\uv y \\
+                     & + \bigg[\frac{x}{r}\frac{-xz/r}{r^2}+\frac{y}{r}\frac{-yz/r}{r^2}+\frac{z}{r}\frac{r-z^2/r}{r^2}
+                             \bigg]\uv z \\
+                     & = \vb 0
+          \end{align*}
+    \item
+          \begin{align*}
+              (\vb v_a\cdot \grad)\vb v_b
+               & =(x^2 y + 3xz^2 x)\uv x +
+              (3xz^2(2z) - 2xz(2y))\uv y
+              +(x^2(3z) - 2xz(3x))\uv z \\
+               & = (x^2 y + 3x^2z^2)\uv x +
+              (6xz^3 - 4xyz)\uv y
+              +(-3 x^2z)\uv z
+          \end{align*}
+\end{enumerate}
