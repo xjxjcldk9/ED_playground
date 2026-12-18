@@ -445,3 +445,223 @@ The $x$ component increases as moving up the $y$-axis, and the y component decre
               +(-3 x^2z)\uv z
           \end{align*}
 \end{enumerate}
+\subsection*{Sol. 23}
+(ii.)
+\begin{align*}
+    \grad(\vb A\cdot \vb B) & =
+    \frac{\partial}{\partial x}(A_xB_x + A_yB_y + A_zB_z)\uv x +
+    \frac{\partial}{\partial y}(A_xB_x + A_yB_y + A_zB_z)\uv y +
+    \frac{\partial}{\partial z}(A_xB_x + A_yB_y + A_zB_z)\uv z \\& =
+    (B_x\frac{\partial A_x}{\partial x}+A_x\frac{\partial B_x}{\partial x}+B_y\frac{\partial A_y}{\partial x}+A_y\frac{\partial B_y}{\partial x}+B_z\frac{\partial A_z}{\partial x}+A_z\frac{\partial B_z}{\partial x})\uv x
+    \\& +(B_x\frac{\partial A_x}{\partial y}+A_x\frac{\partial B_x}{\partial y}+B_y\frac{\partial A_y}{\partial y}+A_y\frac{\partial B_y}{\partial y}+B_z\frac{\partial A_z}{\partial y}+A_z\frac{\partial B_z}{\partial y})\uv y
+    \\& +(B_x\frac{\partial A_x}{\partial z}+A_x\frac{\partial B_x}{\partial z}+B_y\frac{\partial A_y}{\partial z}+A_y\frac{\partial B_y}{\partial z}+B_z\frac{\partial A_z}{\partial z}+A_z\frac{\partial B_z}{\partial z})\uv z
+\end{align*}
+\begin{align*}
+    \vb A\times(\curl \vb B) & =\vb A \times ((\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z} )\uv x
+    + (\frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x} )\uv y
+    + (\frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} )\uv z)
+    \\& = (A_y(\frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} ) -
+    A_z(\frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x} ))\uv x
+    \\& +(A_z(\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z} ) -
+    A_x(\frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} ))\uv y
+    \\&+(A_x(\frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x} ) - A_y(\frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z} ))\uv z
+\end{align*}
+\begin{align*}
+    \vb B\times(\curl \vb A) & =\vb B \times ((\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z} )\uv x
+    + (\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x} )\uv y
+    + (\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} )\uv z)
+    \\& = (B_y(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} ) -
+    B_z(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x} ))\uv x
+    \\& +(B_z(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z} ) -
+    B_x(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} ))\uv y
+    \\&+(B_x(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x} ) - B_y(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z} ))\uv z
+\end{align*}
+\begin{align*}
+    (\vb A\cdot \grad )\vb B & =
+    (A_x\frac{\partial B_x}{\partial x} + A_y\frac{\partial B_x}{\partial y} + A_z\frac{\partial B_x}{\partial z})\uv x
+    +
+    (A_x\frac{\partial B_y}{\partial x} + A_y\frac{\partial B_y}{\partial y} + A_z\frac{\partial B_y}{\partial z})\uv y
+    \\ & +
+    (A_x\frac{\partial B_z}{\partial x} + A_y\frac{\partial B_z}{\partial y} + A_z\frac{\partial B_z}{\partial z})\uv z
+\end{align*}
+\begin{align*}
+    (\vb B\cdot \grad )\vb A & =
+    (B_x\frac{\partial A_x}{\partial x} + B_y\frac{\partial A_x}{\partial y} + B_z\frac{\partial A_x}{\partial z})\uv x
+    +
+    (B_x\frac{\partial A_y}{\partial x} + B_y\frac{\partial A_y}{\partial y} + B_z\frac{\partial A_y}{\partial z})\uv y
+    \\ & +
+    (B_x\frac{\partial A_z}{\partial x} + B_y\frac{\partial A_z}{\partial y} + B_z\frac{\partial A_z}{\partial z})\uv z.
+\end{align*}
+
+(iv.)
+\begin{align*}
+    \curl(\vb A\times \vb B) & =
+    \curl((A_yB_z - A_zB_y)\uv x + (A_zB_x - A_xB_z)\uv y + (A_xB_y-A_yB_x)\uv z)
+    \\& = (\frac{\partial}{\partial y}(A_xB_y-A_yB_x)-
+    \frac{\partial}{\partial z}(A_zB_x - A_xB_z))\uv x
+    \\& + (\frac{\partial}{\partial z}(A_yB_z - A_zB_y)
+    -\frac{\partial}{\partial x}(A_xB_y-A_yB_x))\uv y
+    \\& + (\frac{\partial}{\partial x}(A_zB_x - A_xB_z)-
+    \frac{\partial}{\partial y}(A_yB_z - A_zB_y))\uv z
+    \\& = (A_x\frac{\partial B_y}{\partial y}
+    +B_y\frac{\partial A_x}{\partial y}
+    -A_y\frac{\partial B_x}{\partial y}
+    -B_x\frac{\partial A_y}{\partial y}
+    -B_x\frac{\partial A_z}{\partial z}
+    -A_z\frac{\partial B_x}{\partial z}
+    +A_x\frac{\partial B_z}{\partial z}
+    +B_z\frac{\partial A_x}{\partial z}
+    )\uv x
+    \\& + (A_y\frac{\partial B_z}{\partial z}
+    +B_z\frac{\partial A_y}{\partial z}
+    -A_z\frac{\partial B_y}{\partial z}
+    -B_y\frac{\partial A_z}{\partial z}
+    -B_y\frac{\partial A_x}{\partial x}
+    -A_x\frac{\partial B_y}{\partial x}
+    +A_y\frac{\partial B_x}{\partial x}
+    +B_x\frac{\partial A_y}{\partial x}
+    )\uv y
+    \\& + (A_z\frac{\partial B_x}{\partial x}
+    +B_x\frac{\partial A_z}{\partial x}
+    -A_x\frac{\partial B_z}{\partial x}
+    -B_z\frac{\partial A_x}{\partial x}
+    -B_z\frac{\partial A_y}{\partial y}
+    -A_y\frac{\partial B_z}{\partial y}
+    +A_z\frac{\partial B_y}{\partial y}
+    +B_y\frac{\partial A_z}{\partial y}
+    )\uv z
+\end{align*}
+\begin{align*}
+    (\vb B\cdot \grad )\vb A & =
+    (B_x\frac{\partial A_x}{\partial x} + B_y\frac{\partial A_x}{\partial y} + B_z\frac{\partial A_x}{\partial z})\uv x
+    +
+    (B_x\frac{\partial A_y}{\partial x} + B_y\frac{\partial A_y}{\partial y} + B_z\frac{\partial A_y}{\partial z})\uv y
+    \\ & +
+    (B_x\frac{\partial A_z}{\partial x} + B_y\frac{\partial A_z}{\partial y} + B_z\frac{\partial A_z}{\partial z})\uv z
+\end{align*}
+\begin{align*}
+    (\vb A\cdot \grad )\vb B & =
+    (A_x\frac{\partial B_x}{\partial x} + A_y\frac{\partial B_x}{\partial y} + A_z\frac{\partial B_x}{\partial z})\uv x
+    +
+    (A_x\frac{\partial B_y}{\partial x} + A_y\frac{\partial B_y}{\partial y} + A_z\frac{\partial B_y}{\partial z})\uv y
+    \\ & +
+    (A_x\frac{\partial B_z}{\partial x} + A_y\frac{\partial B_z}{\partial y} + A_z\frac{\partial B_z}{\partial z})\uv z
+\end{align*}
+\begin{align*}
+    \vb A(\div \vb B) = (\frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z})A_x\uv x+
+    (\frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z})A_y\uv y+
+    (\frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z})A_z\uv z
+\end{align*}
+\begin{align*}
+    \vb B(\div \vb A) = (\frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z})B_x\uv x+
+    (\frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z})B_y\uv y+
+    (\frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z})B_z\uv z.
+\end{align*}
+
+\subsection*{Sol. 24}
+\begin{align*}
+    \grad(\frac{f}{g}) & =
+    \frac{\partial }{\partial x}\frac{f}{g}\uv x
+    + \frac{\partial }{\partial y}\frac{f}{g}\uv y
+    + \frac{\partial }{\partial z}\frac{f}{g}\uv z
+    \\& = \frac{g\frac{\partial f}{\partial x} - f\frac{\partial g}{\partial x}}{g^2}\uv x
+    + \frac{g\frac{\partial f}{\partial y} - f\frac{\partial g}{\partial y}}{g^2}\uv y
+    +\frac{g\frac{\partial f}{\partial z} - f\frac{\partial g}{\partial z}}{g^2}\uv z
+    \\& = \frac{g\grad f - f\grad g}{g^2}
+\end{align*}
+\begin{align*}
+    \div\frac{\vb A}{g} & =
+    \frac{\partial }{\partial x}\frac{A_x}{g} +
+    \frac{\partial }{\partial y}\frac{A_y}{g} +
+    \frac{\partial }{\partial z}\frac{A_z}{g}
+    \\& =
+    \frac{g\frac{\partial A_x}{\partial x}-A_x\frac{\partial g}{\partial x}}{g^2}
+    +
+    \frac{g\frac{\partial A_y}{\partial y}-A_y\frac{\partial g}{\partial y}}{g^2}
+    +
+    \frac{g\frac{\partial A_z}{\partial z}-A_z\frac{\partial g}{\partial z}}{g^2}
+    \\& =
+    \frac{g(\div \vb A) - \vb A \cdot (\grad g)}{g^2}
+\end{align*}
+\begin{align*}
+    \curl \frac{\vb A}{g} & =
+    (\frac{\partial }{\partial y}\frac{A_z}{g} -
+    \frac{\partial }{\partial z}\frac{A_y}{g} )\uv x + (\frac{\partial }{\partial z}\frac{A_x}{g} -
+    \frac{\partial }{\partial x}\frac{A_z}{g} )\uv y + (\frac{\partial }{\partial x}\frac{A_y}{g} -
+    \frac{\partial }{\partial y}\frac{A_x}{g} )\uv z
+    \\& =
+    (\frac{g\frac{\partial A_z}{\partial y} - A_z\frac{\partial g}{\partial y}}{g^2} -
+    \frac{g\frac{\partial A_y}{\partial z} - A_y\frac{\partial g}{\partial z}}{g^2})\uv x
+    + (\frac{g\frac{\partial A_x}{\partial z} - A_x\frac{\partial g}{\partial z}}{g^2} -
+    \frac{g\frac{\partial A_z}{\partial x} - A_z\frac{\partial g}{\partial x}}{g^2})\uv y
+    \\& + (\frac{g\frac{\partial A_y}{\partial x} - A_y\frac{\partial g}{\partial x}}{g^2} -
+    \frac{g\frac{\partial A_x}{\partial y} - A_x\frac{\partial g}{\partial y}}{g^2})\uv z
+    \\& =
+    \frac{g(\curl \vb A) + \vb A \times (\grad g)}{g^2}
+\end{align*}
+
+\subsection*{Sol. 25}
+\begin{enumerate}
+    \item
+          \[\vb A = x\uv x + 2y\uv y + 3z\uv z,\;
+              \vb B = 3y\uv x-2x\uv y\]
+          \begin{align*}
+              \div(\vb A\times \vb B)
+               & =
+              \div((6xz)\uv x + 9yz\uv y + (-2x^2-6y^2)\uv z) \\
+               & =6z + 9z  =15z
+          \end{align*}
+          \begin{align*}
+              \vb B \cdot (\curl \vb A)
+              =(3y\uv x-2x\uv y)\cdot
+              \vb 0 = 0
+          \end{align*}
+          \begin{align*}
+              \vb A \cdot (\curl \vb B)
+              =(x\uv x+2y\uv y+3z\uv z)\cdot
+              (-5\uv z) = -15z
+          \end{align*}
+    \item
+          \begin{align*}
+              \grad(\vb A\cdot \vb B) =
+              \grad(3xy-4xy) = (-y)\uv x + (-x)\uv y
+          \end{align*}
+          \begin{align*}
+              \vb A\times(\curl\vb B) = (-10 y)\uv x + (5x)\uv y
+          \end{align*}
+          \begin{align*}
+              \vb B\times(\curl\vb A) =\vb 0
+          \end{align*}
+          \begin{align*}
+              (\vb A\cdot \grad )\vb B =
+              (x\frac{\partial}{\partial x} +
+              2y\frac{\partial}{\partial y} +
+              3z\frac{\partial}{\partial z})(3y\uv x-2x\uv y)
+              =-2x\uv y + 6y\uv x
+          \end{align*}
+          \begin{align*}
+              (\vb B\cdot \grad )\vb A =
+              (3y\frac{\partial}{\partial x} -2x\frac{\partial}{\partial y} )
+              (x\uv x+2y\uv y+3z\uv z)
+              =3y\uv x-4x\uv y
+          \end{align*}
+    \item
+          \begin{align*}
+              \curl (\vb A\times \vb B) & =
+              \curl ((6xz)\uv x + 9yz\uv y + (-2x^2-6y^2)\uv z)
+              \\& = (-12y-9y)\uv x + (6x+4x)\uv y = -21 y\uv x + 10x\uv y
+          \end{align*}
+          \begin{align*}
+              (\vb B\cdot \grad )\vb A =3y\uv x-4x\uv y
+          \end{align*}
+          \begin{align*}
+              (\vb A\cdot \grad )\vb B =-2x\uv y + 6y\uv x
+          \end{align*}
+          \begin{align*}
+              \vb A(\div \vb B)= 0
+          \end{align*}
+          \begin{align*}
+              \vb B(\div \vb A)= 18y\uv x -12x\uv y
+          \end{align*}
+\end{enumerate}
+
