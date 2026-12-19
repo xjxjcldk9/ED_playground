@@ -665,3 +665,90 @@ The $x$ component increases as moving up the $y$-axis, and the y component decre
           \end{align*}
 \end{enumerate}
 
+
+
+\subsection*{Sol. 26}
+\begin{enumerate}
+    \item
+          \begin{align*}
+              \lapl (x^2 + 2xy+3z+4) =2
+          \end{align*}
+    \item
+          \begin{align*}
+              \lapl(\sin x\sin y \sin z) =
+              -3\sin x\sin y \sin z
+          \end{align*}
+    \item
+          \begin{align*}
+              \lapl(e^{-5x}\sin 4y \cos 3z) =
+              (25 - 16 - 9)e^{-5x}\sin 4y \cos 3z = 0
+          \end{align*}
+    \item
+          \begin{align*}
+              \lapl (x^2\uv x + 3xz^2\uv y - 2xz \uv z)
+              = 2\uv x + 6x\uv y
+          \end{align*}
+\end{enumerate}
+
+\subsection*{Sol. 27}
+\begin{align*}
+    \div(\curl\vb v)
+     & = \div((\frac{\partial v_z}{\partial y}-\frac{\partial v_y}{\partial z})\uv x
+    + (\frac{\partial v_x}{\partial z}-\frac{\partial v_z}{\partial x})\uv y
+    +(\frac{\partial v_y}{\partial x}-\frac{\partial v_x}{\partial y}) \uv z) \\
+     & =
+    \frac{\partial^2 v_z}{\partial y\partial x}-\frac{\partial^2 v_y}{\partial z\partial x}
+    +
+    \frac{\partial^2 v_x}{\partial z\partial y}-\frac{\partial^2 v_z}{\partial x\partial y}
+    +\frac{\partial^2 v_y}{\partial x\partial z}-\frac{\partial^2 v_x}{\partial y\partial z} = 0
+\end{align*}
+\begin{align*}
+    \div(\curl (x^2\uv x + 3xz^2\uv y - 2xz \uv z)) & =
+    \div((-6xz)\uv x + (2z)\uv y + (3z^2)\uv z)
+    \\& = -6z + 6z = 0
+\end{align*}
+\subsection*{Sol. 28}
+\begin{align*}
+    \curl(\grad f) & = \curl(\frac{\partial f}{\partial x}\uv x + \frac{\partial f}{\partial y}\uv y +
+    \frac{\partial f}{\partial z}\uv z)
+    \\&=
+    (\frac{\partial^2 f}{\partial z\partial y} - \frac{\partial^2 f}{\partial y\partial z})\uv x +
+    (\frac{\partial^2 f}{\partial x\partial z} - \frac{\partial^2 f}{\partial z\partial x})\uv y +
+    (\frac{\partial^2 f}{\partial y\partial x} - \frac{\partial^2 f}{\partial x\partial y})\uv z = \vb 0
+\end{align*}
+\begin{align*}
+    \curl (\grad(x^2y^3z^4))
+     & = \curl((2x y^3 z^4)\uv x + (3x^2y^2z^4)\uv y + (4x^2y^3z^3)\uv z) \\
+     & = (12x^2y^2z^3 - 12x^2y^2z^3)\uv x
+    + (8xy^3z^3 - 8xy^3z^3)\uv y +
+    (6xy^2z^4 - 6xy^2z^4) \uv z = \vb 0
+\end{align*}
+
+\subsection*{Sol. 29}
+\[\vb v = x^2\uv x+2yz\uv y +  y^2\uv z\]
+\begin{enumerate}
+    \item
+          \[(0,0,0)\to (1,0,0)\to(1,1,0)\to(1,1,1)\]
+          \begin{align*}
+              \int_0^1x^2dx + \int_0^1 0dy + \int_0^1 1dz
+              =\frac{4}{3}
+          \end{align*}
+    \item \[(0,0,0)\to (0,0,1)\to(0,1,1)\to(1,1,1)\]
+          \begin{align*}
+              \int_0^1 0dz + \int_0^1 2ydy + \int_0^1 x^2dx
+              =\frac{4}{3}
+          \end{align*}
+    \item \[(0,0,0)\to(1,1,1)\]
+          \begin{align*}
+              \int_0^1(x^2+2x^2+x^2)dx =\frac{4}{3}
+          \end{align*}
+    \item The line integral is 0 if it goes out along path a and back along path b.
+\end{enumerate}
+
+\subsection*{Sol. 30}
+For the bottom of the box, $z=0$, $d\vb a = dxdy\uv z$, $\vb v\cdot d\vb a = -3y dxdy$, so
+\begin{align*}
+    \int \vb v\cdot d\vb a =
+    \int_0^2\int_0^2 -3y dxdy = -12.
+\end{align*}
+The two surfaces share the same boundary line but give different answers, so the function depends on the surface we integrated over. The total flux over the closed surface of the box is $20+12 =32$.
