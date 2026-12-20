@@ -752,3 +752,83 @@ For the bottom of the box, $z=0$, $d\vb a = dxdy\uv z$, $\vb v\cdot d\vb a = -3y
     \int_0^2\int_0^2 -3y dxdy = -12.
 \end{align*}
 The two surfaces share the same boundary line but give different answers, so the function depends on the surface we integrated over. The total flux over the closed surface of the box is $20+12 =32$.
+
+\subsection*{Sol. 31}
+Do the volume integral over the tetrahedron:
+\begin{align*}
+    \int_0^1\int_0^{1-z}\int_0^{1-y-z} z^2 dxdydz & =
+    =\int_0^1-z^2\frac{1}{2}(1-z)^2 + (1-z)^2z^2dz \\& =
+    \int_0^1\frac{1}{2}z^4 - z^3 + \frac{1}{2}z^2dz \\& =
+    \frac{1}{60}
+\end{align*}
+
+\subsection*{Sol. 32}
+\[T = x^2+4xy+2yz^3,\;
+    \grad T = (2x+4y)\uv x + (4x+2z^3)\uv y + 6yz^2\uv z\]
+\begin{align*}
+    \int_{(0,0,0)}^{(1,1,1)}
+    \grad T \cdot d\vb l =
+    T(1,1,1) - T(0,0,0) = 7
+\end{align*}
+\begin{enumerate}
+    \item
+          \[(0,0,0)\to(1,0,0)\to(1,1,0)\to(1,1,1)\]
+          \begin{align*}
+              \int_0^12xdx +
+              \int_0^14dy +
+              \int_0^16z^2dz = 7
+          \end{align*}
+    \item \[(0,0,0)\to(0,0,1)\to(0,1,1)\to(1,1,1)\]
+          \begin{align*}
+              \int_0^10dz +
+              \int_0^12dy +
+              \int_0^1(2x+4)dx = 7
+          \end{align*}
+    \item \[z = x^2,\; y=x,\; dz=2xdx,\; dy =dx\]
+          \begin{align*}
+              \int_0^1((2x+4x)+(4x+2x^6)+6xx^42x)dx = 7
+          \end{align*}
+\end{enumerate}
+
+\subsection*{Sol. 33}
+\[
+    \vb v = (xy)\uv x + (2yz)\uv y + (3zx)\uv z,\;
+    \div \vb v = y + 2z + 3x
+\]
+\begin{align*}
+    \int_{\mathcal V}\div\vb v d\tau=\int_0^2\int_0^2\int_0^2  (y + 2z + 3x)dxdydz =
+    8 + 16 + 24 = 48
+\end{align*}
+Six faces
+\begin{enumerate}
+    \item
+          \[\int_0^2\int_0^2 2ydydz = 8\]
+    \item
+          \[-\int_0^2\int_0^2 0dydz = 0\]
+    \item
+          \[\int_0^2\int_0^2 4zdxdz = 16\]
+    \item
+          \[-\int_0^2\int_0^2 0dxdz = 0\]
+    \item \[\int_0^2\int_0^2 6xdxdy = 24\]
+    \item \[-\int_0^2\int_0^2 0dxdy = 0\]
+\end{enumerate}
+\[
+    \oint_{\mathcal S}\vb v\cdot d\vb a = 48
+\]
+
+\subsection*{Sol. 34}
+\[
+    \vb v =(xy)\uv x + (2yz)\uv y + (3zx)\uv z,\;
+    \curl \vb v = (-2y)\uv x + (-3z)\uv y + (-x)\uv z
+\]
+\[
+    \int_{\mathcal S}(\curl \vb v )\cdot d\vb a =
+    \int_0^2\int_0^{2-y} (-2y)dzdy =
+    \int_0^2-2y(2-y)dy = -\frac{8}{3}
+\]
+\begin{align*}
+    \oint \vb v\cdot d\vb l =
+    \int_0^2 0 dy +
+    \int_2^0 2y(2-y)dy +
+    \int_2^0 0dz = -\frac{8}{3}
+\end{align*}
