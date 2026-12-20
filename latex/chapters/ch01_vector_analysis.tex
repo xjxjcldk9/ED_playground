@@ -835,25 +835,25 @@ Six faces
 
 \subsection*{Sol. 35}
 \[
-    x=1,\; (\curl\vb v)d\vb a=4z^2-2,\;
+    x=1,\; (\curl\vb v)\cdot d\vb a=4z^2-2,\;
     \int(\curl\vb v)d\vb a=\int_0^1\int_0^1
     (4z^2-2)dzdy = -\frac{2}{3}
 \]
 \[
-    z=0,\; (\curl\vb v)d\vb a=0,\;
-    \int(\curl\vb v)d\vb a=0
+    z=0,\; (\curl\vb v)\cdot d\vb a=0,\;
+    \int(\curl\vb v)\cdot d\vb a=0
 \]
 \[
-    y=1,\; (\curl\vb v)d\vb a=0,\;
-    \int(\curl\vb v)d\vb a=0
+    y=1,\; (\curl\vb v)\cdot d\vb a=0,\;
+    \int(\curl\vb v)\cdot d\vb a=0
 \]
 \[
-    y=0,\; (\curl\vb v)d\vb a=0,\;
-    \int(\curl\vb v)d\vb a=0
+    y=0,\; (\curl\vb v)\cdot d\vb a=0,\;
+    \int(\curl\vb v)\cdot d\vb a=0
 \]
 \[
-    z=1,\; (\curl\vb v)d\vb a=2,\;
-    \int(\curl\vb v)d\vb a=\int_0^1\int_0^1
+    z=1,\; (\curl\vb v)\cdot d\vb a=2,\;
+    \int(\curl\vb v)\cdot d\vb a=\int_0^1\int_0^1
     2dxdy = 2
 \]
 \[
@@ -906,30 +906,23 @@ Six faces
 \]
 
 \subsection*{Sol. 38}
-\begin{align*}
-    \uv r & =
-    \frac{\partial}{\partial r}(r\sin\theta\cos\phi\uv x + r\sin\theta\sin\phi\uv y + r\cos\theta\uv z) \\
-          & =\sin\theta\cos\phi\uv x + \sin\theta \sin\phi\uv y +
+\[
+    \uv r =  \frac{1}{|\frac{\partial\uv r}{\partial r}|}
+    \frac{\partial\uv r}{\partial r} =
+    \sin\theta\cos\phi\uv x + \sin\theta \sin\phi\uv y +
     \cos\theta \uv z
-\end{align*}
-\begin{align*}
-    \uvg \theta & \propto
-    \frac{\partial}{\partial \theta}(r\sin\theta\cos\phi\uv x + r\sin\theta\sin\phi\uv y + r\cos\theta\uv z)
-    \\& \propto r\cos\theta\cos\phi\uv x + r\cos\theta \sin\phi\uv y -r\sin\theta \uv z
-    \\& = \cos\theta\cos\phi\uv x + \cos\theta \sin\phi\uv y -\sin\theta \uv z
-\end{align*}
-\begin{align*}
-    \uvg \phi =(-\sin\phi) \uv x + (\cos\phi)\uv y
-\end{align*}
-
-\begin{align*}
-    \uv x = \sin\theta\cos\phi\uv r
-    +\cos\theta\cos\phi\uvg \theta -\sin\phi\uvg\phi
-\end{align*}
-\begin{align*}
-    \uv y = \sin\theta\sin\phi\uv r +
-    \cos\theta\sin\phi\uvg \theta +\cos\phi\uvg\phi
-\end{align*}
-\begin{align*}
-    \uv z =  \cos\theta \uv r-\sin\theta\uvg \theta
-\end{align*}
+\]
+\[
+    \uvg \theta  =
+    \frac{1}{|\frac{\partial\uv r}{\partial\theta}|}
+    \frac{\partial\uv r}{\partial\theta}=\cos\theta\cos\phi\uv x + \cos\theta \sin\phi\uv y -\sin\theta \uv z
+\]
+\[
+    \uvg \phi =  \frac{1}{|\frac{\partial\uv r}{\partial \phi}|}
+    \frac{\partial\uv r}{\partial \phi} =(-\sin\phi) \uv x + (\cos\phi)\uv y
+\]
+\[\uv x = \sin\theta\cos\phi\uv r
+    +\cos\theta\cos\phi\uvg \theta -\sin\phi\uvg\phi\]
+\[\uv y = \sin\theta\sin\phi\uv r +
+    \cos\theta\sin\phi\uvg \theta +\cos\phi\uvg\phi\]
+\[\uv z =  \cos\theta \uv r-\sin\theta\uvg \theta\]
