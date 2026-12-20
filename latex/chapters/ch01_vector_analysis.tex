@@ -832,3 +832,104 @@ Six faces
     \int_2^0 2y(2-y)dy +
     \int_2^0 0dz = -\frac{8}{3}
 \end{align*}
+
+\subsection*{Sol. 35}
+\[
+    x=1,\; (\curl\vb v)d\vb a=4z^2-2,\;
+    \int(\curl\vb v)d\vb a=\int_0^1\int_0^1
+    (4z^2-2)dzdy = -\frac{2}{3}
+\]
+\[
+    z=0,\; (\curl\vb v)d\vb a=0,\;
+    \int(\curl\vb v)d\vb a=0
+\]
+\[
+    y=1,\; (\curl\vb v)d\vb a=0,\;
+    \int(\curl\vb v)d\vb a=0
+\]
+\[
+    y=0,\; (\curl\vb v)d\vb a=0,\;
+    \int(\curl\vb v)d\vb a=0
+\]
+\[
+    z=1,\; (\curl\vb v)d\vb a=2,\;
+    \int(\curl\vb v)d\vb a=\int_0^1\int_0^1
+    2dxdy = 2
+\]
+\[
+    \int(\curl \vb v)\cdot d\vb a = \frac{4}{3}
+\]
+
+\subsection*{Sol. 36}
+\begin{enumerate}
+    \item
+          \begin{align*}
+              \int_{\mathcal S}
+              f(\curl\vb A)\cdot d\vb a
+               & =
+              \int_{\mathcal S}
+              \curl(f\vb A)\cdot d\vb a
+              +\int_{\mathcal S}
+              \vb A\times(\grad f)\cdot d\vb a \\
+               & =
+              \oint_{\mathcal P}
+              f\vb A\cdot d\vb l
+              +\int_{\mathcal S}
+              \vb A\times(\grad f)\cdot d\vb a
+          \end{align*}
+    \item \begin{align*}
+              \int_{\mathcal V}\vb B\cdot (\curl\vb A)d\tau
+               & =
+              \int_{\mathcal V}\div(\vb A\times \vb B)d\tau
+              +\int_{\mathcal V}\vb A\cdot (\curl\vb B)d\tau \\
+               & =
+              \oint_{\mathcal S}(\vb A\times \vb B)\cdot d\vb a
+              +\int_{\mathcal V}\vb A\cdot (\curl\vb B)d\tau
+          \end{align*}
+\end{enumerate}
+
+\subsection*{Sol. 37}
+\[
+    r = \sqrt{x^2+y^2+z^2}
+\]
+\[
+    \theta = \arccos\frac{z}{ \sqrt{x^2+y^2+z^2}}
+\]
+\[
+    \phi = \begin{cases}
+        \arctan\frac{y}{x},\; \text{ if } x>0                \\
+        \arctan\frac{y}{x}+\pi,\; \text{ if } x<0,\; y\geq 0 \\
+        \arctan\frac{y}{x}-\pi,\; \text{ if } x<0,\; y<0     \\
+        \frac{\pi}{2},\; \text{ if } x=0,\; y>0              \\
+        -\frac{\pi}{2},\; \text{ if } x=0,\;y<0              \\
+    \end{cases}
+\]
+
+\subsection*{Sol. 38}
+\begin{align*}
+    \uv r & =
+    \frac{\partial}{\partial r}(r\sin\theta\cos\phi\uv x + r\sin\theta\sin\phi\uv y + r\cos\theta\uv z) \\
+          & =\sin\theta\cos\phi\uv x + \sin\theta \sin\phi\uv y +
+    \cos\theta \uv z
+\end{align*}
+\begin{align*}
+    \uvg \theta & \propto
+    \frac{\partial}{\partial \theta}(r\sin\theta\cos\phi\uv x + r\sin\theta\sin\phi\uv y + r\cos\theta\uv z)
+    \\& \propto r\cos\theta\cos\phi\uv x + r\cos\theta \sin\phi\uv y -r\sin\theta \uv z
+    \\& = \cos\theta\cos\phi\uv x + \cos\theta \sin\phi\uv y -\sin\theta \uv z
+\end{align*}
+\begin{align*}
+    \uvg \phi =(-\sin\phi) \uv x + (\cos\phi)\uv y
+\end{align*}
+
+\begin{align*}
+    \uv x = \sin\theta\cos\phi\uv r
+    +\cos\theta\cos\phi\uvg \theta -\sin\phi\uvg\phi
+\end{align*}
+\begin{align*}
+    \uv y = \sin\theta\sin\phi\uv r +
+    \cos\theta\sin\phi\uvg \theta +\cos\phi\uvg\phi
+\end{align*}
+\begin{align*}
+    \uv z =  \cos\theta \uv r-\sin\theta\uvg \theta
+\end{align*}
