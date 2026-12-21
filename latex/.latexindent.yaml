@@ -23,5 +23,6 @@ replacements:
   -
     substitution: s/(?<![\\\$])\$(?![\$\s])([^\$]*?[^\$\s])([.,;:])\$(?!\$)/\$$1\$$2/sg
   # amsmath alignment style:  x =& y -> x &= y   (keeps relation spacing around =)
+  # A lone \ before = is skipped (\= is an accent macro), but \\ (line break) before =& is fixed too.
   -
-    substitution: s/(?<![:<>!\\])=[ \t]*&/&=/g
+    substitution: s/(?:(?<![:<>!\\])|(?<=\\\\))=[ \t]*&/&=/g

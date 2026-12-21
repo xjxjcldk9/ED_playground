@@ -1010,3 +1010,114 @@ Six faces
 \[
     T(0,0,2) - T(0,0,0) = 2
 \]
+\subsection*{Sol. 42}
+\[
+    \uv s = \frac{1}{|\frac{\partial \vb r}{\partial s}|}\frac{\partial \vb r}{\partial s}
+    =\cos\phi \uv x + \sin\phi\uv y
+\]
+\[
+    \uvg\phi = \frac{1}{|\frac{\partial \vb r}{\partial \phi}|}\frac{\partial \vb r}{\partial \phi}
+    =-\sin\phi \uv x + \cos\phi\uv y
+\]
+\[\uv z = \uv z\]
+\[
+    \uv x= \cos\phi\uv s - \sin\phi\uvg\phi
+\]
+\[
+    \uv y =\sin\phi\uv s +\cos\phi\uvg\phi
+\]
+\[\uv z = \uv z\]
+
+\subsection*{Sol. 43}
+\begin{enumerate}
+    \item
+          \[
+              \vb v = s(2+\sin^2\phi)\uv s + s\sin\phi\cos\phi\uvg\phi +3z\uv z
+          \]
+          \begin{align*}
+              \div\vb v & = \frac{1}{s}
+              \frac{\partial}{\partial s}(s\cdot (s(2+\sin^2\phi))) +
+              \frac{1}{s}\frac{\partial}{\partial \phi}(s\sin\phi\cos\phi) +
+              \frac{\partial}{\partial z}(3z)
+              \\&=2(2+\sin^2\phi) + \cos^2\phi - \sin^2\phi + 3=8
+          \end{align*}
+    \item
+          \[
+              \int(\div \vb v)d\tau =
+              8\cdot 5\frac{1}{4}\pi\cdot 2^2 =40\pi
+          \]
+          \[
+              z=0,\; d\vb a=-s dsd\phi\uv z,\;
+              \int\vb v\cdot d\vb a = 0
+          \]
+          \[
+              z=5,\; d\vb a=s dsd\phi\uv z,\;
+              \int\vb v\cdot d\vb a = 15\pi
+          \]
+          \[
+              \phi=0,\; d\vb a=-dsdz\uvg\phi,\;
+              \int\vb v\cdot d\vb a = 0
+          \]
+          \[
+              \phi=\frac{\pi}{2},\; d\vb a=dsdz\uvg\phi,\;
+              \int\vb v\cdot d\vb a = 0
+          \]
+          \[
+              s=2,\; d\vb a=2d\phi dz\uv s,\;
+              \int\vb v\cdot d\vb a =
+              \int_0^5\int_0^{\pi/2} 2(2+\sin^2\phi)2d\phi dz
+              = 25\pi
+          \]
+          \[\int(\div\vb v)d\tau = \int\vb v\cdot d\vb a = 40\pi\]
+    \item
+          \[\curl\vb v =
+              \frac{1}{s}[
+                  2s\sin\phi\cos\phi - 2s\sin\phi\cos\phi
+              ] \uv z=\vb 0\]
+\end{enumerate}
+\subsection*{Sol. 44}
+\begin{enumerate}
+    \item
+          \[\int_2^6(3x^2-2x-1)\delta(x-3)dx = 20\]
+    \item \[\int_0^5\cos x\delta(x-\pi)dx = -1\]
+    \item \[\int_0^3 x^3\delta(x+1)dx = 0\]
+    \item \[\int_{-\infty}^{\infty}\ln(x+3)\delta(x+2)dx = 0\]
+\end{enumerate}
+
+\subsection*{Sol. 45}
+\begin{enumerate}
+    \item
+          \[
+              \int_{-2}^2(2x+3)\delta(3x)dx = 1
+          \]
+    \item \[
+              \int_0^2(x^3+3x+2)\delta(1-x)dx = 6
+          \]
+    \item \[
+              \int_{-1}^19x^2\delta(3x+1)dx =
+              \int_{-2}^49(\frac{y-1}{3})^2\delta(y)\frac{1}{3}dy =\frac{1}{3}
+          \]
+    \item \[
+              \int_{-\infty}^a\delta(x-b)dx =
+              \begin{cases}
+                  1 ,\; \text{ if } b< a \\
+                  0,\; \text{ if } b> a
+              \end{cases}
+          \]
+\end{enumerate}
+
+\subsection*{Sol. 46}
+\begin{enumerate}
+    \item
+          \[
+              \int fx\delta'dx = fx\delta - \int f'x\delta dx -
+              \int f\delta dx = -\int f\delta dx \Rightarrow x\delta' = -\delta
+          \]
+    \item
+          \[
+              \int f\theta'dx =
+              f(\infty) - \int f'\theta dx
+              = f(\infty) - f(\infty) + f(0)
+              = \int f\delta dx \Rightarrow \theta' = \delta
+          \]
+\end{enumerate}
