@@ -1121,3 +1121,100 @@ Six faces
               = \int f\delta dx \Rightarrow \theta' = \delta
           \]
 \end{enumerate}
+
+
+
+\subsection*{Sol. 47}
+\begin{enumerate}
+    \item \[\rho(\vb r) = q\delta(\vb r - \vb r')\]
+    \item \[\rho(\vb r) = -q\delta(\vb r) + q\delta(\vb r-\vb a)\]
+    \item \[\rho(\vb r)= \frac{Q}{4\pi R^2}
+              \delta(r - R)\]
+\end{enumerate}
+
+\subsection*{Sol. 48}
+\begin{enumerate}
+    \item
+          \[\int(r^2+\vb r\cdot \vb a + a^2)\delta^3(\vb r - \vb a)d\tau =
+              3a^2\]
+    \item \[
+              \int_{\mathcal V}|\vb r - \vb b|^2\delta^3(5\vb r)d\tau =
+              \frac{1}{125}(4\uv y + 3\uv z)^2 =\frac{1}{5}
+          \]
+    \item
+          $\vb c = 5\uv x + 3\uv y + 2\uv z$ lives outside the sphere of radius 6, so
+          \[
+              \int_{\mathcal V}[r^4 + r^2(\vb r\cdot \vb c) + c^4]\delta^3(\vb r - \vb c)d\tau = 0
+          \]
+    \item
+          The distance between $\vb e=(3,2,1)$ to $(2,2,2)$ is $\sqrt{2}\leq 1.5$, thus $\vb e$ is in the sphere $\mathcal V$, so
+          \[
+              \int_{\mathcal V}\vb r\cdot (\vb d - \vb r)\delta^3(\vb e - \vb r)d\tau
+              = \vb e\cdot (\vb d-  \vb e ) =
+              (3,2,1)\cdot (-2,0,2) = -4
+          \]
+\end{enumerate}
+
+\subsection*{Sol. 49}
+\[
+    J = \int_{\mathcal V}e^{-r}(\div \frac{\uv r}{r^2})d\tau =
+    \int_{\mathcal V}e^{-r}\cdot 4\pi\delta^3(\vb r)d\tau = 4\pi
+\]
+\begin{align*}
+    J & = -
+    \int_{\mathcal V}\frac{\uv r}{r^2}
+    \cdot (\grad e^{-r})
+    d\tau + \oint_{\mathcal S}e^{-r}\cdot \frac{\uv r}{r^2}\cdot d\vb a \\
+      & =
+    -\int_{\mathcal V}\frac{\uv r}{r^2}
+    \cdot (-e^{-r}\uv r)
+    r^2\sin\theta drd\theta d\phi + \oint_{\mathcal S}e^{-R}\cdot \frac{\uv r}{R^2}\cdot (R^2\sin\theta d\theta d\phi \uv r) \\
+      & = -4\pi (e^{-R} - 1) + 4\pi e^{-R} = 4\pi
+\end{align*}
+
+\subsection*{Sol. 50}
+\begin{enumerate}
+    \item \[
+              \vb F_1 = x^2\uv z,\;
+              \div \vb F_1 = 0 ,\;
+              \curl \vb F_1 = -2x\uv y
+          \]
+          \[
+              \vb F_2 = x\uv x + y\uv y + z\uv z,\;
+              \div \vb F_2 = 3 ,\;
+              \curl \vb F_2 = \vb 0
+          \]
+          $\vb F_2 = -\grad (-\frac{1}{2}x^2 - \frac{1}{2}y^2 - \frac{1}{2}z^2)$,
+          $\vb F_1 = \curl ( \frac{1}{3}x^3\uv y )$
+    \item \[
+              \vb F_3 = yz \uv x + zx \uv y + xy \uv z
+          \]
+          \[
+              \vb F_3 = -\grad (-xyz)
+          \]
+          \[
+              \vb F_3 = \curl ((z^2x+ \frac{1}{2}xy^2)\uv x + (\frac{1}{2}yz^2 + x^2y)\uv y + (y^2z+\frac{1}{2}zx^2)\uv z)
+          \]
+\end{enumerate}
+
+\subsection*{Sol. 51}
+\begin{itemize}
+    \item d $\Rightarrow$ a:
+          \[
+              \curl \vb F = \curl(-\grad V) = \vb 0
+          \]
+    \item a $\Rightarrow$ c:
+          \[
+              \oint \vb F\cdot d\vb l =
+              \int (\curl\vb F)\cdot d\vb a = 0
+          \]
+    \item c $\Rightarrow$ b:
+          If two paths differ, connect their paths to form a loop. Then the closed loop path integral is non-zero, a contradiction.
+    \item b $\Rightarrow$ c: For a closed loop, the starting point and the endpoints are the same. Since the integration is independent of path, the closed loop line integral is just 0.
+    \item c $\Rightarrow$ a:
+          \[
+              0=\oint \vb F\cdot d\vb l =
+              \int (\curl \vb F)\cdot d\vb a
+          \]
+          If $(\curl \vb F)$ is nonzero somewhere, by continuity we can choose a tiny loop there whose surface keeps $(\curl \vb F)\uv n$ of one sign. The surface integral is then nonzero, a contradiction.
+\end{itemize}
