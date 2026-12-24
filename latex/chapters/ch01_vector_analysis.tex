@@ -1322,5 +1322,72 @@ The line along the circular path can be parametrized as $R\cos\theta \uv x + R\s
 \[
     \int \vb v\cdot d\vb l =
     \int R^2(-(a\sin\theta )\sin\theta +b\cos\theta\cos\theta )d\theta =
-    \pi(b-a)R^2
+    \pi(b-a)R^2.
+\]
+
+\subsection*{Sol. 56}
+\[
+    \vb v = 6\uv x + yz^2\uv y + (3y+z)\uv z,\; \curl \vb v =(3-2yz) \uv x
+\]
+\[
+    \int (\curl \vb v)\cdot d\vb a
+    =\int_0^1\int_0^{2-2y} (3-2yz)dzdy
+    =\frac{8}{3}
+\]
+
+\[
+    x = 0,\; z= 0,\; d\vb l = dy\uv y,\;
+    \int \vb v\cdot d\vb l =0
+\]
+\[
+    x=0,\; 2y+z = 2,\; d\vb l = dy\uv y -2dy\uv z,\;
+    \int \vb v\cdot d\vb l =
+    \int_1^0 (y(2-2y)^2 - 2(3y+2-2y))dy=
+    \frac{14}{3}
+\]
+\[x=0,\;y= 0,\; d\vb l = dz \uv z,\;
+    \int \vb v \cdot d\vb l =
+    \int_2^0 z dz = -2\]
+
+\[
+    \oint \vb v \cdot d\vb l =
+    \int (\curl \vb v)\cdot d \vb a =\frac{8}{3}
+\]
+
+\subsection*{Sol. 57}
+\[
+    \vb v = (r\cos^2\theta )\uv r - (r\cos\theta \sin\theta )\uvg\theta +3r\uvg \phi
+\]
+\begin{align*}
+    \curl \vb v & =
+    \frac{1}{r\sin\theta}(\cos\theta 3r)\uv r + \frac{1}{r}(-6r)\uvg\theta +
+    \frac{1}{r}(-2r\cos\theta \sin\theta +2r\cos\theta\sin\theta)\uvg\phi
+    \\& =3\cot\theta\uv r -6\uvg\theta
+\end{align*}
+\[
+    \theta=\frac{\pi}{2},\;
+    d\vb a = -rdrd\phi\uvg\theta,\;
+    \int (\curl \vb v)\cdot d\vb a =
+    \int 6rdrd\phi = \frac{3}{2}\pi
+\]
+\[
+    \phi=\frac{\pi}{2},\; d\vb a = rdrd\theta\uvg\phi,\;
+    \int (\curl \vb v)\cdot d\vb a
+    =0
+\]
+
+\[(0,0,0)\to(1,0,0),\; \theta=\frac{\pi}{2},\; \phi = 0,\; d\vb l = dr\uv r, \;
+    \int \vb v\cdot d\vb l = 0\]
+\[(1,0,0)\to(0,1,0),\; \theta=\frac{\pi}{2},\; r=1,\; d\vb l = d\phi \uvg \phi, \;
+    \int \vb v\cdot d\vb l = \int_0^{\pi/2}3d\phi = \frac{3\pi}{2}\]
+For $\phi=\frac{\pi}{2}$,
+\begin{align*}
+    \vb v & = (r\cos^2\theta )(\sin\theta \uv y +\cos\theta \uv z) - (r\cos\theta \sin\theta )(\cos\theta \uv y - \sin\theta \uv z) + 3r(-\uv x) \\
+          & =r\cos\theta \uv z - 3r\uv x =z\uv z - 3r\uv x.
+\end{align*}
+Thus for $(0,1,0)\to(0,1,2)\to(0,0,0)$, $\int \vb v\cdot d\vb l = 0$.
+
+
+\[
+    \int (\curl\vb v)\cdot d\vb a = \int \vb v \cdot d\vb l = \frac{3}{2}\pi
 \]
