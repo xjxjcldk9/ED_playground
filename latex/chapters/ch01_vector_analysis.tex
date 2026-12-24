@@ -1216,5 +1216,111 @@ Six faces
               0=\oint \vb F\cdot d\vb l =
               \int (\curl \vb F)\cdot d\vb a
           \]
-          If $(\curl \vb F)$ is nonzero somewhere, by continuity we can choose a tiny loop there whose surface keeps $(\curl \vb F)\uv n$ of one sign. The surface integral is then nonzero, a contradiction.
+          If $(\curl \vb F)$ is nonzero somewhere, by continuity we can choose a tiny loop there whose surface keeps $(\curl \vb F)\cdot \uv n$ of one sign. The surface integral is then nonzero, a contradiction.
 \end{itemize}
+
+\subsection*{Sol. 52}
+\begin{itemize}
+    \item d $\Rightarrow$ a:
+          \[
+              \div \vb F = \div(\curl \vb A) = 0
+          \]
+    \item a $\Rightarrow$ c:
+          \[
+              \oint \vb F\cdot d\vb a =
+              \int (\div\vb F) d\tau = 0
+          \]
+    \item c $\Rightarrow$ b:
+          If two surfaces differ, connect their common boundary line to form a closed surface. Then we have a closed surface  area integral which is non-zero, a contradiction.
+    \item b $\Rightarrow$ c: Cut the closed surface along a loop into two pieces $S_1$ and $S_2$. By b, they give the same flux through that loop, and with outward normals one of them has its orientation flipped, so that total is 0.
+    \item c $\Rightarrow$ a:
+          \[
+              0=\oint \vb F\cdot d\vb a =
+              \int (\div \vb F) d \tau
+          \]
+          If $(\div \vb F)$ is nonzero somewhere, by continuity we can choose a tiny cube, at which the values $(\div \vb F)$ in the cube are of one sign. The volume integral is then nonzero, a contradiction.
+\end{itemize}
+
+
+\subsection*{Sol. 53}
+\[
+    \vb v_a = x^2\uv x + 3xz^2\uv y-2xz\uv z,\;
+    \curl \vb v_a = (-6xz)\uv x + (2z)\uv y + (3z^2)\uv z,\;
+    \div \vb v_a =2x-2x = 0
+\]
+\[
+    \vb v_b = xy\uv x + 2yz\uv y+3zx\uv z,\;
+    \curl \vb v_b = (-2y)\uv x + (-3z)\uv y + (-x)\uv z,\;
+    \div \vb v_b =y+2z+3x
+\]
+\[
+    \vb v_c = y^2\uv x + (2xy+z^2)\uv y+2yz\uv z,\;
+    \curl \vb v_c =\vb 0,\;
+    \div \vb v_c =2x+2y
+\]
+
+\begin{enumerate}
+    \item Only $\vb v_c$ can be expressed as the gradient of a scalar. $\vb v_c=\grad(xy^2+yz^2)$
+    \item Only $\vb v_a$ can be expressed as the curl of a vector. $\vb v_a = \curl(xz^3\uv x -x^2z\uv y )$
+\end{enumerate}
+
+\subsection*{Sol. 54}
+\[\vb v = r^2\cos\theta \uv r + r^2\cos\phi \uvg\theta -r^2\cos\theta\sin\phi \uvg\phi \]
+\[
+    \div \vb v = 4r\cos\theta+r\frac{\cos\theta }{\sin\theta}\cos\phi -
+    r \frac{\cos\theta}{\sin\theta}\cos\phi = 4r\cos\theta
+\]
+
+\[
+    \int(\div \vb v)d\tau =
+    \int_0^{\pi/2}\int_0^{\pi/2}\int_0^R 4r\cos\theta r^2\sin\theta drd\theta d\phi
+    = \frac{1}{4}\pi R^4
+\]
+\[
+    \theta=\frac{\pi}{2},
+    \; d\vb a = rdrd\phi \uvg \theta,\;
+    \int\vb v\cdot d\vb a =
+    \int_0^{\pi/2}\int_0^R r^3\cos\phi drd\phi =
+    \frac{1}{4}R^4
+\]
+\[
+    \phi=0,
+    \; d\vb a = -r\sin\theta drd\theta \uvg \phi,\;
+    \int\vb v\cdot d\vb a =0
+\]
+\[
+    \phi=\frac{\pi}{2},
+    \; d\vb a = r drd\theta \uvg \phi,\;
+    \int\vb v\cdot d\vb a
+    = \int_0^{\pi/2}\int_0^R -r^3\cos\theta drd\theta =
+    -\frac{1}{4}R^4
+\]
+\[
+    r = R,
+    \; d\vb a = R^2\sin\theta d\theta d\phi \uv r,\;
+    \int\vb v\cdot d\vb a =
+    \int_0^{\pi/2}
+    \int_0^{\pi/2}
+    R^4\sin\theta \cos\theta d\theta d\phi
+    =\frac{1}{4}\pi R^4
+\]
+\[
+    \int(\div \vb v)d\tau =
+    \oint \vb v\cdot d\vb a
+    =\frac{1}{4}\pi R^4
+\]
+
+\subsection*{Sol. 55}
+
+\[\vb v = ay\uv x + bx \uv y,\;
+    \curl \vb v = (b-a)\uv z\]
+\[
+    \int(\curl\vb v)\cdot d\vb a =
+    \int (b-a)dxdy = (b-a)\pi R^2
+\]
+The line along the circular path can be parametrized as $R\cos\theta \uv x + R\sin\theta \uv y$, and $d\vb l =R(-\sin\theta \uv x + \cos\theta \uv y )d\theta$. Thus
+\[
+    \int \vb v\cdot d\vb l =
+    \int R^2(-(a\sin\theta )\sin\theta +b\cos\theta\cos\theta )d\theta =
+    \pi(b-a)R^2
+\]
