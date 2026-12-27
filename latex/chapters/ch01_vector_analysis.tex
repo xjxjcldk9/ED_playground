@@ -1418,3 +1418,58 @@ Thus for $(0,1,0)\to(0,1,2)\to(0,0,0)$, $\int \vb v\cdot d\vb l = 0$.
 \[
     \int(\curl \vb v)\cdot d\vb a = \oint \vb v \cdot d\vb l = a^2
 \]
+
+\subsection*{Sol. 59}
+\[
+    \vb v = r^2\sin\theta \uv r + 4r^2\cos\theta \uvg\theta +r^2\tan\theta \uvg \phi
+\]
+\[
+    \div \vb v = 4r\sin\theta +
+    \frac{4r}{\sin\theta }(\cos^2\theta - \sin^2\theta) = 4r\frac{\cos^2\theta}{\sin\theta}
+\]
+\[
+    \int (\div \vb v)d\tau =
+    \int_0^{2\pi}\int_{0}^{\pi/6} \int_0^R 4r\frac{\cos^2\theta}{\sin\theta}
+    r^2\sin\theta dr d\theta d\phi =
+    2\pi R^4(\frac{\pi}{12} + \frac{\sqrt{3}}{8})
+\]
+\[
+    r=R,\; d\vb a = R^2\sin\theta d\theta d\phi\uv r,\; \int \vb v\cdot d\vb a =
+    \int_0^{2\pi}\int_0^{\pi/6} R^2\sin\theta \cdot R^2\sin\theta d\theta d\phi =R^42\pi(\frac{\pi}{12}-\frac{\sqrt{3}}{8})
+\]
+\[
+    \theta =\frac{\pi}{6}, \;
+    d\vb a = \frac{r}{2}drd\phi\uvg\theta,\;
+    \int \vb v\cdot d\vb a = \int_0^{2\pi}\int_0^R 4r^2\frac{\sqrt{3}}{2}\frac{r}{2}drd\phi =
+    \sqrt{3}\frac{R^4}{4}2\pi
+\]
+Thus,
+\[
+    \int (\div \vb v)d\tau = \int \vb v\cdot d\vb a
+    =2\pi R^4(\frac{\pi}{12} + \frac{\sqrt{3}}{8}).
+\]
+
+\subsection*{Sol. 60}
+\begin{enumerate}
+    \item
+          \[0= \oint(\grad T)\cdot d\vb l = \int \curl(\grad T)\cdot d\vb a\]
+          We know that $\curl(\grad T) = \vb 0$, so the result is consistent.
+    \item
+          \[0= \oint(\curl \vb v)\cdot d\vb a = \int \div(\curl T)d\tau\]
+          We know that $\div(\curl T) = 0$, so the result is consistent.
+\end{enumerate}
+
+\subsection*{Sol. 61}
+\begin{enumerate}
+    \item Let $\vb v = \vb c T$
+          \[
+              \oint_{\mathcal S}\vb c T \cdot d\vb a=\oint_{\mathcal S}\vb v \cdot d\vb a = \int_{\mathcal V}\div \vb v d\tau =
+              \int_{\mathcal V}\vb c\grad T  d\tau.
+          \]
+          Since this is true for all $\vb c$,
+          \[
+              \oint_{\mathcal S} T \cdot d\vb a =
+              \int_{\mathcal V}\grad T  d\tau.
+          \]
+
+\end{enumerate}
