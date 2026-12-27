@@ -1484,4 +1484,33 @@ Thus,
               -\oint_{\mathcal S} \vb v\times d\vb a =
               \int_{\mathcal V}(\curl \vb v)  d\tau.
           \]
+    \item
+          \[
+              \int_{\mathcal V} T  \lapl U d\tau +
+              \int_{\mathcal V} \grad U\cdot \grad T d\tau  =
+              \int_{\mathcal V} \div (T\grad U) d\tau =
+              \oint_{\mathcal S} (T\grad U)\cdot d\vb a
+          \]
+    \item
+          From c,
+          \[
+              \int_{\mathcal V} U  \lapl T d\tau +
+              \int_{\mathcal V} \grad U\cdot \grad T d\tau  =
+              \oint_{\mathcal S} (U\grad T)\cdot d\vb a.
+          \]
+          Subtract two identities,
+          \[
+              \int_{\mathcal V} T  \lapl U d\tau - \int_{\mathcal V} U  \lapl T d\tau
+              =
+              \oint_{\mathcal S}  (T\grad U - U\grad T)\cdot d\vb a.
+          \]
+    \item
+          \[
+              \oint_{\mathcal P} (\vb c T)\cdot d\vb l = \int_{\mathcal S} (\curl (\vb c T)) \cdot d\vb a =
+              \int_{\mathcal S} (\curl (\vb c T)) \cdot d\vb a
+              =\int_{\mathcal S} [-\vb c\times (\grad T)] \cdot d\vb a
+              =-\vb c\cdot \int_{\mathcal S} (\grad T) \times d\vb a
+          \]
+          Since this is true for all $\vb c$,
+          \[-\oint_{\mathcal P} T d\vb l = \int_{\mathcal S} (\grad T) \times d\vb a.\]
 \end{enumerate}
