@@ -1455,20 +1455,20 @@ Thus,
           \[0= \oint(\grad T)\cdot d\vb l = \int \curl(\grad T)\cdot d\vb a\]
           We know that $\curl(\grad T) = \vb 0$, so the result is consistent.
     \item
-          \[0= \oint(\curl \vb v)\cdot d\vb a = \int \div(\curl T)d\tau\]
-          We know that $\div(\curl T) = 0$, so the result is consistent.
+          \[0= \oint(\curl \vb v)\cdot d\vb a = \int \div(\curl \vb v)d\tau\]
+          We know that $\div(\curl \vb v) = 0$, so the result is consistent.
 \end{enumerate}
 
 \subsection*{Sol. 61}
 \begin{enumerate}
     \item Let $\vb v = \vb c T$
           \[
-              \oint_{\mathcal S}\vb c T \cdot d\vb a=\oint_{\mathcal S}\vb v \cdot d\vb a = \int_{\mathcal V}\div \vb v d\tau =
-              \int_{\mathcal V}\vb c\grad T  d\tau.
+              \oint_{\mathcal S}\vb c T \cdot d\vb a=\oint_{\mathcal S}\vb v \cdot d\vb a = \int_{\mathcal V}(\div \vb v )d\tau =
+              \int_{\mathcal V}(\vb c\cdot \grad T  )d\tau.
           \]
           Since this is true for all $\vb c$,
           \[
-              \oint_{\mathcal S} T \cdot d\vb a =
+              \oint_{\mathcal S} T d\vb a =
               \int_{\mathcal V}\grad T  d\tau.
           \]
 
