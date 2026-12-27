@@ -1391,3 +1391,30 @@ Thus for $(0,1,0)\to(0,1,2)\to(0,0,0)$, $\int \vb v\cdot d\vb l = 0$.
 \[
     \int (\curl\vb v)\cdot d\vb a = \int \vb v \cdot d\vb l = \frac{3}{2}\pi
 \]
+
+\subsection*{Sol. 58}
+\[
+    \vb v = y\uv z,\;
+    \curl \vb v =
+    \uv x
+\]
+\[
+    \int (\curl\vb v)\cdot d\vb a = a^2
+\]
+\[
+    (0,0,a)\to(a,0,0),\; y=0, \; x+z=a,\;
+    d\vb l = dx\uv x -dx \uv z,\;
+    \int \vb v\cdot d\vb l = 0
+\]
+\[
+    (a,0,0)\to(0, 2a,0),\; z=0, \; y+2x=2a,\; d\vb l = dx\uv x -2dx\uv y,\;
+    \int \vb v\cdot d\vb l = 0
+\]
+\[
+    (0,2a,0)\to(0,0,a),\; x=0, \; y+2z=2a,\; d\vb l = dy\uv y - \frac{1}{2}dy\uv z,\;
+    \int \vb v\cdot d\vb l =
+    \int_{2a}^0 -\frac{1}{2}y dy = a^2
+\]
+\[
+    \int(\curl \vb v)\cdot d\vb a = \oint \vb v \cdot d\vb l = a^2
+\]
