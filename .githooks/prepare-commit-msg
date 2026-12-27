@@ -1,0 +1,44 @@
+#!/bin/sh
+# Write the commit message with Claude when you commit without one.
+#   git commit             -> editor opens with the generated message
+#   git commit --no-edit   -> commits with the generated message, no editor
+#   git commit -m "..."    -> your message is used; this hook does nothing
+# If Claude is unavailable or fails, you just get the usual empty message.
+
+msg_file="$1"
+source="$2"
+
+# Only for a plain commit: not -m/-F, merges, squashes, amends or templates.
+[ -z "$source" ] || exit 0
+
+diff=$(git diff --cached --no-color | head -c 60000)
+[ -n "$diff" ] || exit 0
+
+. "$(dirname "$0")/find-claude.sh"
+claude_bin=$(find_claude)
+[ -n "$claude_bin" ] || exit 0
+
+echo "prepare-commit-msg: Claude is writing the commit message ..." >&2
+history=$(git log -n 15 --format=%s 2>/dev/null)
+
+message=$(printf '%s' "$diff" | "$claude_bin" -p --tools "" -- "$(cat <<EOF
+On stdin is the staged git diff of a repository of worked solutions to
+Griffiths, Introduction to Electrodynamics, written in LaTeX.
+Write the git commit message for it.
+
+Match the style of these recent messages from this repository:
+$history
+
+Rules: one line, imperative mood, at most 72 characters, no trailing period.
+Name the chapter and solution numbers when solutions change, for example
+"Add chapter 1 solutions 15-17" or "Fix sign error in Sol. 23".
+Reply with the message only: no quotes, no explanation.
+EOF
+)") || exit 0
+
+message=$(printf '%s\n' "$message" | tr -d '\r' | sed '/^[[:space:]]*$/d' | head -n 1)
+[ -n "$message" ] || exit 0
+
+# Put the message above whatever git already wrote (the commented help text).
+{ printf '%s\n' "$message"; cat "$msg_file"; } > "$msg_file.tmp" && mv "$msg_file.tmp" "$msg_file"
+exit 0

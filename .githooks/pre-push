@@ -5,18 +5,7 @@
 #
 # Setup on each machine (once):  git config core.hooksPath .githooks
 
-# Find the Claude Code CLI: PATH first, then the copy bundled with the VS Code extension.
-find_claude() {
-  if command -v claude >/dev/null 2>&1; then
-    command -v claude
-    return
-  fi
-  for c in "$HOME"/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude.exe \
-           "$HOME"/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude; do
-    [ -x "$c" ] && found="$c"   # glob is sorted, so the last match is the newest version
-  done
-  [ -n "$found" ] && echo "$found"
-}
+. "$(dirname "$0")/find-claude.sh"
 
 zero=0000000000000000000000000000000000000000
 status=0
