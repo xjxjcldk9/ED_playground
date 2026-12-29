@@ -7,6 +7,26 @@
 
 . "$(dirname "$0")/find-claude.sh"
 
+review_prompt() {
+  cat <<'EOF'
+You are checking a student's worked solutions to problems from Griffiths,
+Introduction to Electrodynamics, written in LaTeX. On stdin is a git diff of the
+new or changed solutions. You may read files in this repository (for example the
+rest of the chapter, or the macros in latex/) for context.
+
+Check only the changed lines, for:
+- typos in the mathematics (wrong symbol, missing bar or hat, sign, index, exponent)
+- algebra or calculus errors
+- arguments or steps that do not follow, and final answers that are wrong
+Ignore style, wording and LaTeX formatting choices that do not change the math.
+Do not flag anything you are not confident is actually wrong.
+
+The first line of your reply must be exactly PASS or FAIL, nothing else.
+If FAIL, then list each problem: the solution number, the offending expression,
+what is wrong, and the correction.
+EOF
+}
+
 zero=0000000000000000000000000000000000000000
 status=0
 
@@ -30,24 +50,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   echo "pre-push: Claude is checking the solutions in $range ..." >&2
-  verdict=$(printf '%s' "$diff" | "$claude_bin" -p --tools Read Grep Glob -- "$(cat <<'EOF'
-You are checking a student's worked solutions to problems from Griffiths,
-Introduction to Electrodynamics, written in LaTeX. On stdin is a git diff of the
-new or changed solutions. You may read files in this repository (for example the
-rest of the chapter, or the macros in latex/) for context.
-
-Check only the changed lines, for:
-- typos in the mathematics (wrong symbol, missing bar or hat, sign, index, exponent)
-- algebra or calculus errors
-- arguments or steps that do not follow, and final answers that are wrong
-Ignore style, wording and LaTeX formatting choices that do not change the math.
-Do not flag anything you are not confident is actually wrong.
-
-The first line of your reply must be exactly PASS or FAIL, nothing else.
-If FAIL, then list each problem: the solution number, the offending expression,
-what is wrong, and the correction.
-EOF
-)")
+  verdict=$(printf '%s' "$diff" | "$claude_bin" -p --tools Read Grep Glob -- "$(review_prompt)")
   rc=$?
 
   printf '%s\n' "$verdict" >&2
