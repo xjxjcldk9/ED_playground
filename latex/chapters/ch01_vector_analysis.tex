@@ -1506,11 +1506,24 @@ Thus,
           \]
     \item
           \[
-              \oint_{\mathcal P} (\vb c T)\cdot d\vb l = \int_{\mathcal S} (\curl (\vb c T)) \cdot d\vb a =
+              \vb c \cdot \oint_{\mathcal P} Td\vb l
+              =
+              \oint_{\mathcal P} (\vb c T)\cdot d\vb l =
               \int_{\mathcal S} (\curl (\vb c T)) \cdot d\vb a
               =\int_{\mathcal S} [-\vb c\times (\grad T)] \cdot d\vb a
               =-\vb c\cdot \int_{\mathcal S} (\grad T) \times d\vb a
           \]
           Since this is true for all $\vb c$,
           \[-\oint_{\mathcal P} T d\vb l = \int_{\mathcal S} (\grad T) \times d\vb a.\]
+    \item
+          \[
+              -\vb c \cdot \oint_{\mathcal P} \vb v\times d\vb l
+              =
+              \oint_{\mathcal P} (\vb v \times \vb c)\cdot d\vb l =
+              \int_{\mathcal S} (\curl (\vb v \times \vb c)) \cdot d\vb a
+              =\int_{\mathcal S} (d\vb a\times \grad ) \cdot (\vb v \times \vb c)
+              =\vb c\cdot \int_{\mathcal S} [(d\vb a\times \grad ) \times \vb v]
+          \]
+          Since this is true for all $\vb c$,
+          \[-\oint_{\mathcal P} \vb v\times d\vb l =  \int_{\mathcal S}[(d\vb a\times \grad)\times \vb v].\]
 \end{enumerate}
