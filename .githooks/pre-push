@@ -1,14 +1,19 @@
-#!/bin/sh
-# Before a push to master, have Claude review the new .tex changes.
-# The push is blocked unless Claude's reply starts with PASS.
-# Skip the check once with: git push --no-verify
-#
-# Setup on each machine (once):  git config core.hooksPath .githooks
+#!/usr/bin/env -S uv run --no-sync python
+"""Before a push to master, have Claude review the new .tex changes.
 
-. "$(dirname "$0")/find-claude.sh"
+The push is blocked unless Claude's reply starts with PASS.
+Skip the check once with: git push --no-verify
 
-review_prompt() {
-  cat <<'EOF'
+Setup on each machine (once):  git config core.hooksPath .githooks
+Needs uv on PATH; it runs this file with the repo's .venv.
+"""
+
+import subprocess
+import sys
+
+from claude_cli import ask_claude, find_claude
+
+REVIEW_PROMPT = """\
 You are checking a student's worked solutions to problems from Griffiths,
 Introduction to Electrodynamics, written in LaTeX. On stdin is a git diff of the
 new or changed solutions. You may read files in this repository (for example the
@@ -23,46 +28,59 @@ Do not flag anything you are not confident is actually wrong.
 
 The first line of your reply must be exactly PASS or FAIL, nothing else.
 If FAIL, then list each problem: the solution number, the offending expression,
-what is wrong, and the correction.
-EOF
-}
+what is wrong, and the correction."""
 
-zero=0000000000000000000000000000000000000000
-status=0
+ZERO = "0" * 40  # git's stand-in for "no such commit"
 
-while read -r local_ref local_sha remote_ref remote_sha; do
-  [ "$remote_ref" = "refs/heads/master" ] || continue
-  [ "$local_sha" = "$zero" ] && continue                 # deleting the branch
-  if [ "$remote_sha" = "$zero" ]; then
-    range="$local_sha"                                    # new branch: check its last commit
-    diff=$(git show --format= "$local_sha" -- '*.tex')
-  else
-    range="$remote_sha..$local_sha"
-    diff=$(git diff "$range" -- '*.tex')
-  fi
-  [ -z "$diff" ] && continue
 
-  claude_bin=$(find_claude)
-  if [ -z "$claude_bin" ]; then
-    echo "pre-push: Claude Code CLI not found, so the solutions can't be checked." >&2
-    echo "Install it, or push without the check: git push --no-verify" >&2
-    exit 1
-  fi
+def log(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
 
-  echo "pre-push: Claude is checking the solutions in $range ..." >&2
-  verdict=$(printf '%s' "$diff" | "$claude_bin" -p --tools Read Grep Glob -- "$(review_prompt)")
-  rc=$?
 
-  printf '%s\n' "$verdict" >&2
-  if [ $rc -ne 0 ]; then
-    echo "pre-push: the Claude check did not run (exit $rc). Push blocked." >&2
-    echo "Push without the check: git push --no-verify" >&2
-    status=1
-  elif [ "$(printf '%s\n' "$verdict" | head -n 1 | tr -d '\r *')" != "PASS" ]; then
-    echo "pre-push: push blocked. Fix the problems above, or if Claude is wrong:" >&2
-    echo "  git push --no-verify" >&2
-    status=1
-  fi
-done
+def git(*args: str) -> bytes:
+    return subprocess.run(["git", *args], stdout=subprocess.PIPE).stdout
 
-exit $status
+
+def review(commits: str, diff: bytes) -> bool:
+    """Have Claude check the diff. Return True if the push may go ahead."""
+    claude = find_claude()
+    if claude is None:
+        log("pre-push: Claude Code CLI not found, so the solutions can't be checked.")
+        log("Install it, or push without the check: git push --no-verify")
+        return False
+
+    log(f"pre-push: Claude is checking the solutions in {commits} ...")
+    code, verdict = ask_claude(claude, REVIEW_PROMPT, diff, tools=("Read", "Grep", "Glob"))
+    log(verdict.rstrip())
+
+    if code != 0:
+        log(f"pre-push: the Claude check did not run (exit {code}). Push blocked.")
+        log("Push without the check: git push --no-verify")
+        return False
+    if verdict.split("\n")[0].strip("\r *") != "PASS":
+        log("pre-push: push blocked. Fix the problems above, or if Claude is wrong:")
+        log("  git push --no-verify")
+        return False
+    return True
+
+
+def main() -> int:
+    ok = True
+    # Git sends one line per pushed ref: local ref, local commit, remote ref, remote commit.
+    for line in sys.stdin:
+        _, local_sha, remote_ref, remote_sha = line.split()
+        if remote_ref != "refs/heads/master" or local_sha == ZERO:  # ZERO: deleting the branch
+            continue
+        if remote_sha == ZERO:  # new branch: check its last commit
+            commits = local_sha
+            diff = git("show", "--format=", local_sha, "--", "*.tex")
+        else:
+            commits = f"{remote_sha}..{local_sha}"
+            diff = git("diff", commits, "--", "*.tex")
+        if diff.strip():
+            ok = review(commits, diff) and ok
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
