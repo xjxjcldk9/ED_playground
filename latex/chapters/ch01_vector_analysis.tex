@@ -1527,3 +1527,52 @@ Thus,
           Since this is true for all $\vb c$,
           \[-\oint_{\mathcal P} \vb v\times d\vb l =  \int_{\mathcal S}[(d\vb a\times \grad)\times \vb v].\]
 \end{enumerate}
+
+\subsection*{Sol. 62}
+\begin{enumerate}
+    \item For a hemispherical bowl of radius $R$,
+          \[
+              \int_{\mathcal S}d\vb a = \int R^2\sin\theta d\theta d\phi \uv r =
+              \int_0^{2\pi}\int_0^{\pi/2} R^2\sin\theta d\theta d\phi (\sin\theta\cos\phi \uv x + \sin\theta \sin\phi \uv y + \cos\theta \uv z) = \pi R^2\uv z.
+          \]
+    \item By 1.61a,
+          \[
+              \vb a = \oint_{\mathcal S}d\vb a = \int_{\mathcal V}(\grad 1)d\tau = \vb 0.
+          \]
+    \item Take two surfaces that share the same boundary and form a closed surface. Since the vector area of a closed surface is the zero vector, and forming a closed surface changes the sign of one surface, these two surfaces must have the same vector area.
+    \item Draw the cone subtended by the loop at the origin. Divide the conical surface up into infinitesimal triangular wedges, each with its vertex at the origin and opposite side $d\vb l$. $\frac{1}{2}\vb r\times d\vb l$ gives the area of that infinitesimal triangle. Integrate over the loop, and we will get the vector area of that cone. By c, this vector area is the same as the original one; thus,
+          \[
+              \vb a = \frac{1}{2}\oint \vb r\times d\vb l.
+          \]
+    \item By 1.61e,
+          \[
+              \oint (\vb c\cdot \vb r) d\vb l = -\int(\grad (\vb c\cdot \vb r))\times d\vb a = -\vb c \times \int d\vb a = \vb a \times \vb c.
+          \]
+\end{enumerate}
+
+\subsection*{Sol. 63}
+\begin{enumerate}
+    \item
+          \[
+              \div \frac{\uv r}{r} = \frac{1}{r^2}\frac{d}{dr}(r^2\cdot \frac{1}{r}) = \frac{1}{r^2}.
+          \]
+          Consider a sphere of radius $R$ centered at the origin.
+          \[
+              \int (\div \frac{\uv r}{r})d\tau = \int_0^{2\pi} \int_0^\pi \int_0^R \frac{1}{r^2}\cdot r^2\sin\theta drd\theta d\phi = 4\pi R.
+          \]
+          \[ \int \frac{\uv r}{r}d\vb a = \int_0^{2\pi}\int_0^\pi \frac{\uv r}{R} \cdot R^2\sin\theta d\theta d\phi \uv r =4\pi R. \]
+          There is no delta function at the origin.
+          \[
+              \div(r^n\uv r) = \frac{1}{r^2}\frac{d}{dr}(r^2\cdot r^n) =
+              \begin{cases}
+                  (2+n)r^{n-1}, \; \text{ if } n\neq -2 \\
+                  4\pi \delta^3(\vb r),\; \text{ if } n = -2
+              \end{cases}             \]
+    \item Using the formula, we can easily see that
+          \[\curl (r^n \uv r) = \vb 0.\]
+          By 1.61b,
+          \[
+              -\oint \vb v\times d\vb a = \int(\curl \vb v)d\tau.
+          \]
+          Test it with any sphere centered at the origin. $d\vb a = r^2\sin\theta d\theta d\phi \uv r$, so the integral is $\vb 0$, consistent with $\curl \vb v = \vb 0$.
+\end{enumerate}
