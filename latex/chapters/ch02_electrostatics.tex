@@ -267,3 +267,26 @@ Magnitude of the field as a function of the distance $z$ from the center:
 
 \subsection*{Sol. 10}
 This cube is the first quadrant of a bigger cube. The total flux through the bigger cube is $\frac{q}{\eps}$. By symmetry, the shaded side is 1 of the 24 smaller sides of the bigger cube. Hence, the desired flux is $\frac{q}{24\eps}$.
+
+\subsection*{Sol. 11}
+Field lines of a uniformly charged solid sphere:
+\begin{center}
+    % Lines begin throughout the volume: the number crossing radius r follows
+    % the enclosed charge, N(r) = 32 (r/R)^3 for r < R, so each new batch of
+    % lines starts at r/R = (4/32)^(1/3), (8/32)^(1/3), (16/32)^(1/3).
+    % Outside, all 32 lines continue radially (|E| ~ 1/r^2).
+    \begin{tikzpicture}
+        \def\R{1.6}
+        \def\Rout{3.9}
+        \fill[blue!8] (0,0) circle (\R);
+        \draw[thick] (0,0) circle (\R);
+        % start radius (in R) / number of lines / first angle / angle step
+        \foreach \start/\n/\first/\step in
+            {0/4/0/90, 0.5/4/45/90, 0.630/8/22.5/45, 0.794/16/11.25/22.5}
+        \foreach \k in {1,...,\n}
+        \draw[->, blue!70!black]
+        ({\first + (\k-1)*\step}:{\start*\R}) -- ({\first + (\k-1)*\step}:\Rout);
+        \draw[dashed, gray] (0,0) -- (-28:\R) node[midway, below left, inner sep=1pt, text=black] {$R$};
+        \node at (62:0.38*\R) {$\rho$};
+    \end{tikzpicture}
+\end{center}
