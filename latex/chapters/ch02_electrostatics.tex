@@ -77,3 +77,129 @@ Thus
     =\kcoul\frac{4z\lambda a}{(z^2+a^2/4)\sqrt{z^2+a^2/2}}\uv z.
 \]
 
+
+
+\subsection*{Sol. 5}
+\[
+    \vb r = z\uv z,\;
+    \vb r'=r\cos\theta \uv x + r\sin\theta \uv y,\;
+    dl' = rd\theta
+\]
+\[
+    \bgriffr = z\uv z - r\cos\theta \uv x - r\sin\theta \uv y,\;
+    \griffr = \sqrt{z^2 + r^2},\;
+    \hgriffr = \frac{z\uv z - r\cos\theta \uv x - r\sin\theta \uv y}{\sqrt{z^2 + r^2}}
+\]
+\[
+    \vb E = \kcoul
+    \int \frac{\lambda}{z^2+r^2}
+    \frac{z\uv z - r\cos\theta \uv x - r\sin\theta \uv y}{\sqrt{z^2 + r^2}}rd\theta
+    =
+    \kcoul
+    \frac{2\pi r\lambda z}{(z^2+r^2)^{3/2}}
+\]
+
+
+
+\subsection*{Sol. 6}
+\[
+    \vb r = z\uv z,\;
+    \vb r'=r\cos\theta \uv x + r\sin\theta \uv y,\;
+    da' = rdrd\theta
+\]
+\[
+    \bgriffr = z\uv z - r\cos\theta \uv x - r\sin\theta \uv y,\;
+    \griffr = \sqrt{z^2 + r^2},\;
+    \hgriffr = \frac{z\uv z - r\cos\theta \uv x - r\sin\theta \uv y}{\sqrt{z^2 + r^2}}
+\]
+\begin{align*}
+    \vb E & = \kcoul
+    \int \frac{\sigma}{z^2+r^2}
+    \frac{z\uv z - r\cos\theta \uv x - r\sin\theta \uv y}{\sqrt{z^2 + r^2}}rdrd\theta
+    \\&=
+    \kcoul
+    \int_0^R\frac{2\pi r\sigma z}{(z^2+r^2)^{3/2}}dr\uv z
+    \\&=
+    \kcoul 2\pi\sigma z
+    \frac{-1}{\sqrt{z^2+r^2}}\bigg|^R_0\uv z
+    \\&=
+    \kcoul 2\pi\sigma z
+    (\frac{1}{z} - \frac{1}{\sqrt{z^2+R^2}})\uv z
+\end{align*}
+If $R\to\infty$, $\vb E \approx \kcoul 2\pi\sigma \uv z$.
+If $z\gg R$, $\vb E \approx \vb 0$.
+
+
+\subsection*{Sol. 7}
+\[
+    \vb r = z\uv z,\;
+    \vb r'=R\sin\theta\cos\phi \uv x + R\sin\theta \sin\phi\uv y + R\cos\theta \uv z,\;
+    da' = R^2\sin\theta d\theta d\phi
+\]
+\[
+    \bgriffr = z\uv z - R\sin\theta\cos\phi \uv x - R\sin\theta \sin\phi\uv y - R\cos\theta \uv z
+\]
+\[
+    \griffr = \sqrt{(z-R\cos\theta)^2 + R^2\sin^2\theta }
+    =\sqrt{z^2+R^2-2zR\cos\theta }
+\]
+\[
+    \hgriffr = \frac{z\uv z - R\sin\theta\cos\phi \uv x - R\sin\theta \sin\phi\uv y - R\cos\theta \uv z}{\sqrt{z^2+R^2-2zR\cos\theta }}
+\]
+\begin{align*}
+    \vb E & = \kcoul\int \frac{\sigma}
+                         {z^2+R^2-2zR\cos\theta }
+    \frac{z\uv z - R\sin\theta\cos\phi \uv x - R\sin\theta \sin\phi\uv y - R\cos\theta \uv z}{\sqrt{z^2+R^2-2zR\cos\theta }}
+    R^2\sin\theta d\theta d\phi
+    \\&=
+    \kcoul 2\pi R^2\sigma\int
+    \frac{(z - R\cos\theta) \uv z}{(z^2+R^2-2zR\cos\theta )^{3/2}}
+    \sin\theta d\theta
+    \\&=
+    \kcoul 2\pi R\sigma\uv z
+    \left[
+        -\frac{z-R\cos\theta}{z}
+        (z^2+R^2-2Rz\cos\theta)^{-1/2}
+        +\frac{1}{z^2}
+        (z^2+R^2-2Rz\cos\theta)^{1/2}
+        \right]\bigg|^\pi_0
+    \\&=
+    \kcoul 2\pi R\sigma\uv z
+                               [
+                                   (-\frac{z+R}{z}
+                                   (z^2+R^2+2Rz)^{-1/2}
+                                   +\frac{1}{z^2}
+                                   (z^2+R^2+2Rz)^{1/2})
+                                   \\&-(-\frac{z-R}{z}
+                                   (z^2+R^2-2Rz)^{-1/2}
+                                   +\frac{1}{z^2}
+                                   (z^2+R^2-2Rz)^{1/2})
+                               ]
+\end{align*}
+If $z< R$,
+\[
+    \vb E =
+    \kcoul 2\pi R\sigma\uv z
+        [
+            (-\frac{1}{z}
+            +\frac{1}{z^2}(z+R))
+            -(\frac{1}{z}
+            +\frac{1}{z^2}
+            (R-z))
+        ] = \vb 0.
+\]
+If $z>R$,
+\[
+    \vb E = \kcoul 2\pi R\sigma\uv z
+        [
+            (-\frac{1}{z}
+            +\frac{1}{z^2}
+            (z+R))
+            -(-\frac{1}{z}
+            +\frac{1}{z^2}
+            (z-R))
+        ]
+    =\kcoul 2\pi R \frac{q}{4\pi R^2}\uv z
+    \frac{2R}{z^2}
+    =\kcoul \frac{q\uv z}{z^2}.
+\]
