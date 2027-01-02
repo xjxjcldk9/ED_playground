@@ -1,1 +1,76 @@
 \section{Electrostatics}
+\subsection*{Sol. 1}
+\begin{enumerate}
+    \item By symmetry, the net force is $\vb 0$.
+    \item Remove one of the twelve charges, say the 12 o'clock one. The forces exerted by the other charges still cancel, except for that of the 6 o'clock one. The net force is
+          \[
+              \vb F = \kcoul\frac{qQ}{\griffr^2}\hgriffr,
+          \]
+          where $\bgriffr$ is minus the position vector of the removed charge.
+    \item By symmetry, the net force is $\vb 0$.
+    \item Since the net force is $\vb 0$, if one of the 13 charges is removed, the net force left is just the negative of the force that the removed charge exerts on the test charge, namely
+          \[
+              \vb F = \kcoul\frac{qQ}{\griffr^2}\hgriffr.
+          \]
+
+\end{enumerate}
+
+\subsection*{Sol. 2}
+Adding the two fields, their vertical components are cancelled. The horizontal component is
+\[
+    E_x = 2\kcoul \frac{q}{\griffr^2}\sin\theta,
+\]
+so
+\[
+    \vb E =
+    \kcoul \frac{qd}{[z^2+(d/2)^2]^{3/2}}\uv x.
+\]
+
+\subsection*{Sol. 3}
+\[
+    \vb r = z\uv z,\; \vb r' = x\uv x,\; dl' = dx
+\]
+\[
+    \bgriffr = z\uv z - x\uv x,\; \griffr = \sqrt{x^2+z^2}, \;
+    \hgriffr = \frac{z\uv z - x\uv x}{\sqrt{x^2+z^2}}
+\]
+\begin{align*}
+    \vb E & = \kcoul\int_0^L \frac{\lambda}{x^2+z^2}
+    \frac{z\uv z - x\uv x}{\sqrt{x^2+z^2}} dx
+    \\&=
+    \kcoul \lambda\bigg[z\uv z\int_0^L
+                      \frac{1 }{(x^2+z^2)^{3/2}} dx
+                      -\uv x
+                      \int_0^L
+                      \frac{ x}{(x^2+z^2)^{3/2}} dx
+                      \bigg]
+    \\& =
+    \kcoul \lambda\bigg[z\uv z
+                      \frac{x}{z^2\sqrt{z^2+x^2}}\bigg|^L_0
+                      -\uv x
+                      \frac{-1}{\sqrt{z^2+x^2}}\bigg|^L_0
+                      \bigg]
+    \\& =
+    \kcoul \lambda\bigg[\uv z
+                      \frac{L}{z\sqrt{z^2+L^2}}
+                      +\uv x
+                      (\frac{1}{\sqrt{z^2+L^2}}
+                      -\frac{1}{z})
+                      \bigg]
+\end{align*}
+If $z\gg L$,
+\[
+    \vb E \approx
+    \kcoul \frac{\lambda L}{z^2}\uv z,
+\]
+consistent with Ex~2.2.
+
+
+
+\subsection*{Sol. 4}
+The field components in the $xy$ directions cancel. What is left is the contribution of the 4 sides in the $z$ direction.
+Thus
+\[
+    \vb E = \kcoul\frac{8\lambda a}{z\sqrt{z^2+a^2}}\uv z.
+\]
+
