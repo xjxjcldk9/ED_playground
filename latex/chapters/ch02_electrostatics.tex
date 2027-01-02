@@ -243,3 +243,27 @@ Magnitude of the field as a function of the distance $z$ from the center:
         \node[right] at (1.5,0.52) {$\propto 1/z^2$};
     \end{tikzpicture}
 \end{center}
+
+
+\subsection*{Sol. 9}
+\begin{enumerate}
+    \item
+          \[
+              \rho = \eps\div (kr^3\uv r)
+              = 5k\eps r^2
+          \]
+    \item
+          \[
+              Q = \int\rho d\tau
+              =5\cdot 4\pi\eps k\int_0^R r^2\cdot r^2 dr
+              =4\pi\eps  kR^5
+          \]
+          \[
+              \eps\oint \vb E\cdot d\vb a =\eps
+              \oint kR^3\uv r \cdot R^2\sin\theta d\theta d\phi\uv r
+              =4\pi\eps kR^5
+          \]
+\end{enumerate}
+
+\subsection*{Sol. 10}
+This cube is the first quadrant of a bigger cube. The total flux through the bigger cube is $\frac{q}{\eps}$. By symmetry, the shaded side is 1 of the 24 smaller sides of the bigger cube. Hence, the desired flux is $\frac{q}{24\eps}$.
